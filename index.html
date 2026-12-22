@@ -137,6 +137,17 @@ header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-w
 .nut.nguy{color:var(--bad)}
 .nut.nguy:hover{border-color:var(--bad);color:var(--bad)}
 .nut.nho{padding:6px 12px;font-size:13px}
+
+/* nút tròn đổi nền sáng / tối, chỉ có biểu tượng */
+.nut-tron{
+  display:inline-grid;place-items:center;width:40px;height:40px;flex:0 0 auto;
+  border-radius:50%;border:1px solid var(--line2);background:transparent;
+  color:var(--ink2);cursor:pointer;padding:0;
+  transition:border-color .25s,color .25s,background .25s,transform .15s var(--ease);
+}
+.nut-tron:hover{border-color:var(--ink2);color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.nut-tron:active{transform:scale(.94)}
+.nut-tron svg{width:18px;height:18px;display:block}
 .nut[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
@@ -249,7 +260,6 @@ section.man{padding:28px 0 60px}
   color:var(--muted);font-size:12.5px;margin:0 0 16px;
 }
 .phan-cach::before,.phan-cach::after{content:"";flex:1;height:1px;background:var(--line)}
-.duoi-the{text-align:center;color:var(--muted);font-size:13px}
 
 /* ---- ô số câu ---- */
 .banso{display:flex;flex-wrap:wrap;gap:7px}
@@ -350,7 +360,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
     <div class="hieu"><span class="dau" aria-hidden="true"><span>S</span></span><span>Thai Son 's class</span></div>
     <span id="dbTrangThai" class="dongbo an"></span>
     <span id="aiDangDung" class="mo-chu"></span>
-    <button class="nut nho mo" id="nutTheme" title="Đổi nền sáng / tối">Nền tối</button>
+    <button class="nut-tron" id="nutTheme" title="Đổi nền sáng / tối" aria-label="Đổi nền sáng / tối"></button>
     <button class="nut nho mo an" id="nutThoat">Thoát</button>
   </div>
 </header>
@@ -500,7 +510,6 @@ function noiDungMan(){
 function manDangNhap(){
   const hs=S.hocsinh||[];
   const laGV = P.tabDN==="gv";
-  const soCau = deTatCa().reduce((t,d)=>t+d.cau.length,0);
   return `<div class="login-bg" id="nenLogin"></div>
   <section class="man man-dangnhap"><div class="wrap"><div class="login">
     <div class="hero hien cho">
@@ -540,8 +549,6 @@ function manDangNhap(){
       </div>
       `}
     </div>
-
-    <p class="duoi-the">${deTatCa().length} đề · ${soCau} câu · có lời giải từng câu</p>
   </div></div></section>`;
 }
 
@@ -1058,7 +1065,15 @@ function apTheme(){
   if(S.theme) document.documentElement.setAttribute("data-theme",S.theme);
   else document.documentElement.removeAttribute("data-theme");
   const toi = S.theme==="dark" || (!S.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  el("nutTheme").textContent = toi? "Nền sáng":"Nền tối";
+  /* Biểu tượng cho biết đang ở nền nào: trăng là nền tối, mặt trời là nền sáng. */
+  const TRANG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></svg>`;
+  const MATTROI = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M6.5 6.5 4.9 4.9M19.1 19.1l-1.6-1.6M17.5 6.5l1.6-1.6M4.9 19.1l1.6-1.6"/></svg>`;
+  el("nutTheme").innerHTML = toi? TRANG : MATTROI;
 }
 el("nutTheme").onclick=()=>{
   const toi = S.theme==="dark" || (!S.theme && matchMedia("(prefers-color-scheme: dark)").matches);
