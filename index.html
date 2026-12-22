@@ -277,6 +277,39 @@ section.man{padding:28px 0 60px}
 
 .thanh{height:5px;border-radius:999px;background:var(--line);overflow:hidden}
 .thanh > i{display:block;height:100%;background:var(--brand);width:0;transition:width .45s var(--ease)}
+/* Nguồn của đề, in nhỏ dưới tên đề — để luôn biết đề này của trường nào. */
+.nguon-de{
+  font-size:12.5px;line-height:1.5;color:var(--muted);
+  margin:0;padding-left:9px;border-left:2px solid var(--line2);
+}
+.nhan-nhom{
+  font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin:0;
+}
+/* Nội dung bài giảng: chữ dễ đọc, công thức giữa dòng không bị dính nhau. */
+.bai-giang{line-height:1.7;color:var(--ink2)}
+.bai-giang p{margin:0 0 9px}
+.bai-giang p:last-child{margin-bottom:0}
+.bai-giang strong,.bai-giang em{color:var(--ink)}
+.bai-giang code{
+  font-size:.92em;padding:1px 5px;border-radius:5px;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);
+}
+.thanh > i.tot{background:var(--ok)}
+.thanh > i.vua{background:var(--accent)}
+.thanh > i.kem{background:var(--bad)}
+
+/* biểu đồ cột điểm các đề gần nhất */
+.cot-diem{display:flex;align-items:flex-end;gap:10px;height:150px}
+.cot-mot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.cot-so{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cot-than{
+  display:block;width:100%;max-width:38px;border-radius:6px 6px 2px 2px;
+  background:var(--brand);transition:height .5s var(--ease);
+}
+.cot-than.tot{background:var(--ok)}
+.cot-than.vua{background:var(--accent)}
+.cot-than.kem{background:var(--bad)}
 
 .dongho{
   font-variant-numeric:tabular-nums;font-size:15px;padding:8px 15px;border-radius:999px;
@@ -370,6 +403,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="data/de.js"></script>
+<script src="data/baigiang.js"></script>
 <script>
 /* ============ Kho đề ============ */
 /* Dữ liệu đề nằm ở data/de.js, nạp bằng thẻ script phía trên. */
@@ -397,12 +431,18 @@ function ghiBia(loai,id){
   S.bia[loai]=S.bia[loai]||[];
   if(S.bia[loai].indexOf(id)<0) S.bia[loai].push(id);
 }
-function deTatCa(){ return DE_MAC_DINH.concat(S.decks||[]); }
+/* Đề của gia sư trùng id với đề có sẵn thì thay hẳn đề có sẵn. Nhờ vậy sửa một
+   câu trong đề mẫu chỉ là chép đề đó sang S.decks rồi sửa — bản sửa tự đồng bộ
+   sang máy khác giống mọi đề gia sư soạn. */
+function deTatCa(){
+  const rieng=S.decks||[];
+  return DE_MAC_DINH.filter(d=>!rieng.some(x=>x.id===d.id)).concat(rieng);
+}
 function timDe(id){ return deTatCa().find(d=>d.id===id); }
 function timHS(id){ return (S.hocsinh||[]).find(h=>h.id===id); }
 
 /* ============ Phiên làm việc ============ */
-let P={man:"dangnhap", vai:null, hsId:null, deId:null, traloi:{}, conLai:0, idx:0, xemLanId:null, tabGV:"lop"};
+let P={man:"dangnhap", vai:null, hsId:null, deId:null, traloi:{}, conLai:0, idx:0, xemLanId:null, tabGV:"lop", bgTen:null};
 let dongHoTimer=null;
 
 /* ============ Tiện ích ============ */
@@ -422,7 +462,18 @@ function chuan(s){
 function dungKhong(cau,tl){
   if(tl===undefined||tl===null||tl==="") return false;
   if(cau.loai==="tn") return Number(tl)===Number(cau.dap);
+  /* Câu tự luận (chứng minh) web không chấm được. Học sinh làm ra giấy, đọc lời
+     giải rồi tự chấm; câu trả lời lưu lại là "1" nếu em tự nhận đúng. */
+  if(cau.loai==="tuluan") return String(tl)==="1";
   return (cau.dap||[]).some(d=>chuan(d)===chuan(tl));
+}
+/* Bài giảng của một chuyên đề, khớp theo tên. */
+function baiGiang(ten){
+  const ds = Array.isArray(window.BAI_GIANG)? window.BAI_GIANG : [];
+  return ds.find(b=>(b.ten||"").trim()===(ten||"").trim()) || null;
+}
+function tenLoaiCau(l){
+  return l==="tn"? "Trắc nghiệm" : l==="tuluan"? "Tự luận — tự chấm" : "Điền đáp án";
 }
 function veToan(goc){
   if(!window.renderMathInElement) return;
@@ -498,7 +549,11 @@ function noiDungMan(){
   switch(P.man){
     case "dangnhap": return manDangNhap();
     case "luyende":  return manLuyenDe();
+    case "chuyende": return manChuyenDe();
+    case "luyencd":  return manLuyenCD();
+    case "baigiang": return manBaiGiang();
     case "ketqua":   return manKetQua();
+    case "thongke":  return manThongKe();
     case "lambai":   return manLamBai();
     case "xemlai":   return manXemLai();
     case "giasu":    return manGiaSu();
@@ -553,6 +608,36 @@ function manDangNhap(){
 }
 
 /* ---- Danh sách đề ---- */
+/* Tên hiển thị của từng loại đề, cũng là thứ tự các nhóm ở màn Luyện đề. */
+const NHOM_DE=[
+  ["giuaki2","Đề giữa học kì 2"],
+  ["cuoiki2","Đề cuối học kì 2"],
+  ["vao10","Đề thi vào 10"],
+  ["khac","Đề gia sư soạn thêm"]
+];
+function loaiDe(d){ return NHOM_DE.some(x=>x[0]===d.loai)? d.loai : "khac"; }
+
+function theDe(d,lan){
+  const cua=lan.filter(l=>l.deId===d.id);
+  const tot=cua.length?Math.max(...cua.map(l=>diem10(l.dung,l.tong))):null;
+  const nhap=(S.nhap||{})[P.hsId+"|"+d.id];
+  const tuluan=(d.cau||[]).filter(c=>c.loai==="tuluan").length;
+  return `<div class="the bam cot hien cho" style="gap:11px">
+    <div class="hang" style="gap:7px">
+      <span class="chip">${esc(d.lop||"Lớp 9")}</span>
+      <span class="chip ${lopChuDe(d.chuDe)}">${esc(d.chuDe||"Toán")}</span>
+      ${nhap?`<span class="chip xanh">Đang làm dở</span>`:""}
+    </div>
+    <h3>${esc(d.ten)}</h3>
+    ${d.nguon?`<p class="nguon-de">${esc(d.nguon)}</p>`:""}
+    <p class="mo-chu so">${d.cau.length} câu · ${d.phut} phút${tuluan?` · ${tuluan} câu tự luận`:""}${tot!==null?" · điểm cao nhất "+tot.toFixed(1):""}</p>
+    <div class="hang" style="margin-top:auto">
+      <button class="nut chinh" data-lam="${d.id}">${nhap?"Làm tiếp":"Làm đề"}</button>
+      ${cua.length?`<button class="nut mo" data-xem="${cua[cua.length-1].id}">Xem bài gần nhất</button>`:""}
+    </div>
+  </div>`;
+}
+
 function manLuyenDe(){
   const hs=timHS(P.hsId);
   const lan=(S.lanlam||[]).filter(l=>l.hsId===P.hsId);
@@ -561,37 +646,296 @@ function manLuyenDe(){
     ${thanhTab("luyende")}
     <div class="hien cho">
       <h1>Chào ${esc(hs?hs.ten:"bạn")}</h1>
-      <p class="mo-chu" style="margin-top:6px">Chọn một đề để làm. Bài đang làm dở được giữ lại, mở ra là làm tiếp.</p>
+      <p class="mo-chu" style="margin-top:6px">Đề thật của các trường Hà Nội. Bài đang làm dở được giữ lại, mở ra là làm tiếp.</p>
     </div>
-    <div class="luoi">
-      ${ds.map(d=>{
-        const cua=lan.filter(l=>l.deId===d.id);
-        const tot=cua.length?Math.max(...cua.map(l=>diem10(l.dung,l.tong))):null;
-        const nhap=(S.nhap||{})[P.hsId+"|"+d.id];
-        return `<div class="the bam cot hien cho" style="gap:11px">
-          <div class="hang" style="gap:7px">
-            <span class="chip">${esc(d.lop)}</span>
-            <span class="chip ${lopChuDe(d.chuDe)}">${esc(d.chuDe)}</span>
-            ${nhap?`<span class="chip xanh">Đang làm dở</span>`:""}
-          </div>
-          <h3>${esc(d.ten)}</h3>
-          <p class="mo-chu so">${d.cau.length} câu · ${d.phut} phút${tot!==null?" · điểm cao nhất "+tot.toFixed(1):""}</p>
-          <div class="hang" style="margin-top:auto">
-            <button class="nut chinh" data-lam="${d.id}">${nhap?"Làm tiếp":"Làm đề"}</button>
-            ${cua.length?`<button class="nut mo" data-xem="${cua[cua.length-1].id}">Xem bài gần nhất</button>`:""}
-          </div>
-        </div>`;
-      }).join("")}
-    </div>
+    ${NHOM_DE.map(([k,ten])=>{
+      const nhom=ds.filter(d=>loaiDe(d)===k);
+      if(!nhom.length) return "";
+      return `<div class="cot" style="gap:14px">
+        <h2 class="nhan-nhom hien cho">${ten}</h2>
+        <div class="luoi">${nhom.map(d=>theDe(d,lan)).join("")}</div>
+      </div>`;
+    }).join("")}
   </div></section>`;
 }
 
 function thanhTab(dang){
   if(P.vai!=="hs") return "";
+  const m=[["luyende","Luyện đề"],["chuyende","Chuyên đề"],["ketqua","Kết quả"],["thongke","Thống kê"]];
   return `<div class="tab hien cho">
-    <button data-man="luyende" class="${dang==="luyende"?"dang":""}">Luyện đề</button>
-    <button data-man="ketqua" class="${dang==="ketqua"?"dang":""}">Kết quả của tôi</button>
+    ${m.map(([k,t])=>`<button data-man="${k}" class="${dang===k?"dang":""}">${t}</button>`).join("")}
   </div>`;
+}
+
+/* ---- Chuyên đề ----
+   Gom mọi câu mang cùng nhãn cd lại, không phân biệt câu đó nằm ở đề nào.
+   Câu nào chưa gắn cd thì xếp theo chuDe của đề chứa nó. */
+function chuyenDeTatCa(){
+  const m=new Map();
+  deTatCa().forEach(d=>{
+    (d.cau||[]).forEach(c=>{
+      const ten=((c.cd||d.chuDe||"Chưa phân loại")+"").trim();
+      if(!m.has(ten)) m.set(ten,{ten:ten, mon:d.chuDe||"", lop:new Set(), cau:[]});
+      const o=m.get(ten);
+      if(d.lop) o.lop.add(d.lop);
+      o.cau.push(c);
+    });
+  });
+  return [...m.values()].map(o=>({ten:o.ten, mon:o.mon, lop:[...o.lop].sort().join(" · "), cau:o.cau}));
+}
+
+/* Đúng bao nhiêu trên mỗi chuyên đề, tính cả câu trong đề thi lẫn câu luyện riêng. */
+function thongKeChuyenDe(hsId){
+  const m={};
+  const o=ten=>m[ten]||(m[ten]={dung:0,tong:0});
+  (S.lanlam||[]).filter(l=>l.hsId===hsId).forEach(l=>{
+    if(l.cd){ const x=o(l.cd); x.dung+=l.dung||0; x.tong+=l.tong||0; return; }
+    const d=timDe(l.deId); if(!d) return;
+    (d.cau||[]).forEach((c,i)=>{
+      const x=o(((c.cd||d.chuDe||"Chưa phân loại")+"").trim());
+      x.tong++; if(dungKhong(c,(l.traloi||{})[i])) x.dung++;
+    });
+  });
+  return m;
+}
+
+function manChuyenDe(){
+  const ds=chuyenDeTatCa();
+  const tk=thongKeChuyenDe(P.hsId);
+  return `<section class="man"><div class="wrap cot" style="gap:20px">
+    ${thanhTab("chuyende")}
+    <div class="hien cho">
+      <h1>Chuyên đề</h1>
+      <p class="mo-chu" style="margin-top:6px">Luyện từng dạng một, không tính giờ. Trả lời xong là thấy ngay lời giải.</p>
+    </div>
+    ${ds.length? `<div class="luoi">${ds.map(cd=>{
+      const t=tk[cd.ten];
+      const pt=t&&t.tong? Math.round(t.dung/t.tong*100) : null;
+      const bg=baiGiang(cd.ten);
+      return `<div class="the bam cot hien cho" style="gap:11px">
+        <div class="hang" style="gap:7px">
+          ${cd.lop?`<span class="chip">${esc(cd.lop)}</span>`:""}
+          <span class="chip ${lopChuDe(cd.mon)}">${esc(cd.mon||"Toán")}</span>
+          ${bg?`<span class="chip xanh">Có bài giảng</span>`:""}
+        </div>
+        <h3>${esc(cd.ten)}</h3>
+        ${bg&&bg.tom?`<p class="nguon-de">${esc(bg.tom)}</p>`:""}
+        <p class="mo-chu so">${cd.cau.length} câu${t&&t.tong?` · đã làm ${t.tong} lượt`:""}</p>
+        ${pt!==null? `<div>
+          <div class="thanh"><i class="${pt>=80?"tot":pt>=50?"vua":"kem"}" style="width:${pt}%"></i></div>
+          <p class="mo-chu so" style="margin-top:6px">đúng ${pt}%</p>
+        </div>` : `<p class="mo-chu">Chưa luyện lần nào.</p>`}
+        <div class="hang" style="margin-top:auto">
+          <button class="nut chinh" data-cd="${esc(cd.ten)}">Luyện</button>
+          ${bg?`<button class="nut mo" data-bg="${esc(cd.ten)}">Bài giảng</button>`:""}
+        </div>
+      </div>`;}).join("")}</div>`
+    : `<div class="the trong hien cho">Chưa có chuyên đề nào. Gia sư cần gắn nhãn chuyên đề cho câu hỏi trong kho đề.</div>`}
+  </div></section>`;
+}
+
+/* ---- Bài giảng ----
+   Trang lý thuyết của một chuyên đề, để gia sư chiếu lên giảng. Vào được từ cả
+   mục Chuyên đề của học sinh lẫn trang gia sư. */
+function manBaiGiang(){
+  const bg=baiGiang(P.bgTen);
+  if(!bg) return `<section class="man"><div class="wrap">Chưa có bài giảng cho chuyên đề này.</div></section>`;
+  const cd=chuyenDeTatCa().find(x=>x.ten===bg.ten);
+  const veLai = P.vai==="gv" ? "giasu" : "chuyende";
+  return `<section class="man"><div class="wrap cot" style="gap:20px">
+    <div class="hang giua hien cho">
+      <div>
+        <h1>${esc(bg.ten)}</h1>
+        ${bg.tom?`<p class="mo-chu" style="margin-top:6px">${esc(bg.tom)}</p>`:""}
+      </div>
+      <button class="nut mo" data-man="${veLai}">Quay lại</button>
+    </div>
+
+    ${(bg.muc||[]).map(m=>`<div class="the cot hien cho" style="gap:10px">
+      <h3>${esc(m.h)}</h3>
+      <div class="bai-giang">${m.html}</div>
+    </div>`).join("")}
+
+    ${cd&&cd.cau.length? `<div class="the cot hien cho" style="gap:12px">
+      <h3>Luyện ngay chuyên đề này</h3>
+      <p class="mo-chu so">${cd.cau.length} câu lấy từ các đề đã nạp.</p>
+      <div class="hang"><button class="nut chinh" data-cd="${esc(bg.ten)}">Bắt đầu luyện</button></div>
+    </div>`:""}
+  </div></section>`;
+}
+
+function tron(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function batDauChuyenDe(ten){
+  const cd=chuyenDeTatCa().find(x=>x.ten===ten);
+  if(!cd||!cd.cau.length) return;
+  P.cdPhien={ten:ten, cau:tron(cd.cau.slice()), idx:0, tl:"", daKiem:false, kq:[], batDau:Date.now()};
+  P.man="luyencd"; ve();
+}
+/* Lưu một lượt luyện chuyên đề vào chung sổ lanlam, đánh dấu bằng trường cd
+   để phân biệt với bài làm đề. Nhờ vậy nó tự đồng bộ và tự vào thống kê. */
+function ghiLuotChuyenDe(){
+  const ph=P.cdPhien; if(!ph||!ph.cau.length) return;
+  S.lanlam=S.lanlam||[];
+  S.lanlam.push({
+    id:"c"+Date.now().toString(36),
+    hsId:P.hsId, deId:null, cd:ph.ten,
+    at:Date.now(), dung:ph.kq.filter(Boolean).length, tong:ph.cau.length,
+    giay:Math.round((Date.now()-ph.batDau)/1000), traloi:{}
+  });
+  luu();
+}
+
+function manLuyenCD(){
+  const ph=P.cdPhien;
+  if(!ph) return `<section class="man"><div class="wrap">Chưa chọn chuyên đề nào.</div></section>`;
+  const tong=ph.cau.length, dung=ph.kq.filter(Boolean).length;
+
+  /* đã hết câu: bảng tổng kết */
+  if(ph.idx>=tong){
+    const pt=Math.round(dung/tong*100);
+    return `<section class="man"><div class="wrap cot" style="gap:20px">
+      <div class="the cot hien cho" style="gap:14px;text-align:center;align-items:center">
+        <span class="chip ${pt>=80?"xanh":pt>=50?"vang":"do"}">${esc(ph.ten)}</span>
+        <div class="diemto" style="color:${pt>=80?"var(--ok)":pt>=50?"var(--accent)":"var(--bad)"}">${dung}/${tong}</div>
+        <p class="mo-chu">đúng ${pt}% · làm trong ${phutGiay(Math.round((Date.now()-ph.batDau)/1000))}</p>
+        <div class="banso" style="justify-content:center">${ph.kq.map((ok,i)=>`<span class="oso ${ok?"dung":"sai"}">${i+1}</span>`).join("")}</div>
+        <div class="hang" style="justify-content:center">
+          <button class="nut chinh" id="luyenLai">Luyện lại chuyên đề này</button>
+          <button class="nut mo" data-man="chuyende">Chọn chuyên đề khác</button>
+        </div>
+      </div>
+    </div></section>`;
+  }
+
+  const c=ph.cau[ph.idx], ok=ph.daKiem? dungKhong(c,ph.tl) : null;
+  return `<section class="man"><div class="wrap cot" style="gap:18px">
+    <div class="hang giua">
+      <div>
+        <h2>${esc(ph.ten)}</h2>
+        <p class="mo-chu so">Câu ${ph.idx+1}/${tong} · đúng ${dung}</p>
+      </div>
+      <button class="nut mo" id="thoatCD">Dừng, về chuyên đề</button>
+    </div>
+    <div class="thanh"><i style="width:${Math.round(ph.idx/tong*100)}%"></i></div>
+
+    <div class="the cot" style="gap:14px">
+      <div class="hang" style="gap:8px">
+        <span class="chip">Câu ${ph.idx+1}</span>
+        ${c.bai?`<span class="chip">${esc(c.bai)}</span>`:""}
+        <span class="chip vang">${tenLoaiCau(c.loai)}</span>
+        ${ph.daKiem && !(c.loai==="tuluan" && (ph.tl===""||ph.tl===undefined))
+          ? `<span class="chip ${ok?"xanh":"do"}">${ok?"Đúng":"Chưa đúng"}</span>`:""}
+      </div>
+      <div style="font-size:1.05rem">${c.de}</div>
+
+      ${c.loai==="tuluan"
+        ? (ph.daKiem? "" : `<p class="mo-chu">Câu chứng minh — em làm ra giấy, xong bấm “Xem lời giải” rồi tự chấm.</p>`)
+        : c.loai==="tn"
+        ? `<div class="phuongan">${c.opts.map((o,j)=>{
+            if(!ph.daKiem) return `<label class="pa ${Number(ph.tl)===j?"chon":""}">
+              <input type="radio" name="pa" value="${j}" ${Number(ph.tl)===j?"checked":""}>
+              <span class="ma">${chuCai(j)}.</span><span>${o}</span></label>`;
+            const la=j===c.dap, chon=Number(ph.tl)===j;
+            return `<div class="pa ${la?"pa-dung":""} ${chon&&!la?"pa-sai":""}">
+              <span class="ma">${chuCai(j)}.</span><span>${o}</span>
+              ${la?`<span class="chip xanh" style="margin-left:auto">Đáp án</span>`:chon?`<span class="chip do" style="margin-left:auto">Em chọn</span>`:""}
+            </div>`;}).join("")}</div>`
+        : ph.daKiem
+          ? `<div class="hang" style="gap:18px">
+              <div><div class="nhan2 mo-chu">Em trả lời</div><strong style="color:${ok?"var(--ok)":"var(--bad)"}">${ph.tl?esc(ph.tl):"(bỏ trống)"}</strong></div>
+              <div><div class="nhan2 mo-chu">Đáp án</div><strong>${esc((c.dap||[]).join(" hoặc "))}</strong></div>
+            </div>`
+          : `<div><label class="nhan" for="oDienCD">Đáp án</label>
+              <input type="text" id="oDienCD" value="${esc(ph.tl||"")}" placeholder="Nhập kết quả, ví dụ 12 hoặc 2,5" autocomplete="off">
+              <p class="mo-chu" style="margin-top:6px">Số thập phân viết dấu phẩy hay dấu chấm đều được.</p></div>`}
+
+      ${ph.daKiem? `<div class="giai"><div class="nhanlabel">Lời giải</div><div>${c.giai||"(chưa có lời giải)"}</div></div>`:""}
+
+      <div class="hang" style="margin-top:4px">
+        ${c.loai==="tuluan"
+          ? (ph.daKiem
+              ? (ph.tl===""||ph.tl===undefined
+                  ? `<span class="nhan2 mo-chu" style="align-self:center">Em tự chấm:</span>
+                     <button class="nut chinh" id="tuDung">Em làm đúng</button>
+                     <button class="nut mo" id="tuSai">Em làm chưa đúng</button>`
+                  : `<button class="nut chinh" id="cdTiep">${ph.idx===tong-1?"Xem kết quả":"Câu tiếp →"}</button>`)
+              : `<button class="nut chinh" id="cdKiem">Xem lời giải</button>`)
+          : ph.daKiem
+            ? `<button class="nut chinh" id="cdTiep">${ph.idx===tong-1?"Xem kết quả":"Câu tiếp →"}</button>`
+            : `<button class="nut chinh" id="cdKiem">Kiểm tra</button>
+               <button class="nut mo" id="cdBoQua">Chưa biết, xem lời giải</button>`}
+      </div>
+    </div>
+  </div></section>`;
+}
+
+/* ---- Thống kê ---- */
+function manThongKe(){
+  const lan=(S.lanlam||[]).filter(l=>l.hsId===P.hsId).slice().sort((a,b)=>a.at-b.at);
+  const de=lan.filter(l=>!l.cd), cd=lan.filter(l=>l.cd);
+  const soCau=lan.reduce((t,l)=>t+(l.tong||0),0);
+  const soDung=lan.reduce((t,l)=>t+(l.dung||0),0);
+  const tyle=soCau? Math.round(soDung/soCau*100):0;
+  const tbc=de.length? de.reduce((t,l)=>t+diem10(l.dung,l.tong),0)/de.length : 0;
+  const ngay=new Set(lan.map(l=>new Date(l.at).toDateString())).size;
+
+  const tk=thongKeChuyenDe(P.hsId);
+  const hang=Object.keys(tk).map(ten=>({ten:ten,...tk[ten],pt:Math.round(tk[ten].dung/tk[ten].tong*100)}))
+                    .filter(x=>x.tong>0).sort((a,b)=>a.pt-b.pt);
+  const yeu=hang.filter(x=>x.pt<70 && x.tong>=2);
+  const gan=de.slice(-10);
+
+  if(!lan.length) return `<section class="man"><div class="wrap cot" style="gap:20px">
+    ${thanhTab("thongke")}
+    <div class="hien cho"><h1>Thống kê</h1></div>
+    <div class="the trong hien cho">Chưa có dữ liệu. Làm một đề hoặc luyện một chuyên đề rồi quay lại đây.</div>
+  </div></section>`;
+
+  return `<section class="man"><div class="wrap cot" style="gap:20px">
+    ${thanhTab("thongke")}
+    <div class="hien cho">
+      <h1>Thống kê</h1>
+      <p class="mo-chu" style="margin-top:6px">Tổng hợp từ ${de.length} đề và ${cd.length} lượt luyện chuyên đề.</p>
+    </div>
+
+    <div class="tile hien cho">
+      <div class="the"><div class="nhan2">Tổng số câu đã làm</div><div class="giatri">${soCau}</div></div>
+      <div class="the"><div class="nhan2">Tỉ lệ đúng chung</div><div class="giatri">${tyle}%</div></div>
+      <div class="the"><div class="nhan2">Điểm trung bình đề</div><div class="giatri">${tbc?tbc.toFixed(1):"–"}</div></div>
+      <div class="the"><div class="nhan2">Số buổi có học</div><div class="giatri">${ngay}</div></div>
+    </div>
+
+    ${gan.length>=2? `<div class="the cot hien cho" style="gap:14px">
+      <h3>Điểm ${gan.length} đề gần nhất</h3>
+      <div class="cot-diem">${gan.map(l=>{
+        const d=diem10(l.dung,l.tong), de2=timDe(l.deId);
+        return `<div class="cot-mot" title="${esc(de2?de2.ten:"đề đã xoá")} — ${ngayVN(l.at)}">
+          <span class="cot-so">${d.toFixed(1)}</span>
+          <span class="cot-than ${d>=8?"tot":d>=5?"vua":"kem"}" style="height:${Math.max(6,Math.round(d*10))}%"></span>
+        </div>`;}).join("")}</div>
+      <p class="mo-chu">Cột càng cao điểm càng tốt. Đưa chuột vào cột để xem tên đề.</p>
+    </div>`:""}
+
+    <div class="the cot hien cho" style="gap:14px">
+      <h3>Tỉ lệ đúng theo chuyên đề</h3>
+      ${hang.map(x=>`<div>
+        <div class="hang giua" style="gap:10px;margin-bottom:5px">
+          <span>${esc(x.ten)}</span>
+          <span class="mo-chu so">${x.dung}/${x.tong} · ${x.pt}%</span>
+        </div>
+        <div class="thanh"><i class="${x.pt>=80?"tot":x.pt>=50?"vua":"kem"}" style="width:${x.pt}%"></i></div>
+      </div>`).join("")}
+    </div>
+
+    ${yeu.length? `<div class="the cot hien cho" style="gap:12px">
+      <h3>Nên ôn thêm</h3>
+      <p class="mo-chu">Mấy chuyên đề này đang dưới 70%. Bấm để luyện riêng.</p>
+      <div class="hang">${yeu.slice(0,6).map(x=>`<button class="nut" data-cd="${esc(x.ten)}">${esc(x.ten)} · ${x.pt}%</button>`).join("")}</div>
+    </div>` : `<div class="the hien cho"><p class="mo-chu">Chưa chuyên đề nào dưới 70%. Giữ nhịp này nhé.</p></div>`}
+  </div></section>`;
 }
 
 /* ---- Kết quả học sinh ---- */
@@ -611,12 +955,16 @@ function manKetQua(){
     ${lan.length? `<div class="the hien cho"><div class="cuonngang"><table id="bangKQ">
       <thead><tr><th>Đề</th><th>Lúc</th><th class="so">Đúng</th><th class="so">Điểm</th><th>Thời gian làm</th><th></th></tr></thead>
       <tbody>${lan.map(l=>{const d=timDe(l.deId);return `<tr>
-        <td>${esc(d?d.ten:"(đề đã xoá)")}</td>
+        <td>${l.cd
+            ? `${esc(l.cd)} <span class="chip vang">Chuyên đề</span>`
+            : esc(d?d.ten:"(đề đã xoá)")}</td>
         <td class="mo-chu">${ngayVN(l.at)}</td>
         <td class="so">${l.dung}/${l.tong}</td>
         <td class="so"><strong>${diem10(l.dung,l.tong).toFixed(1)}</strong></td>
         <td class="so mo-chu">${phutGiay(l.giay||0)}</td>
-        <td><button class="nut nho mo" data-xem="${l.id}">Xem lại</button></td></tr>`;}).join("")}</tbody>
+        <td>${l.cd
+            ? `<button class="nut nho mo" data-cd="${esc(l.cd)}">Luyện lại</button>`
+            : `<button class="nut nho mo" data-xem="${l.id}">Xem lại</button>`}</td></tr>`;}).join("")}</tbody>
     </table></div></div>`
     : `<div class="the trong hien cho">Chưa có bài nào. Sang mục Luyện đề và chọn một đề nhé.</div>`}
   </div></section>`;
@@ -641,9 +989,19 @@ function manLamBai(){
     <div class="thanh"><i style="width:${Math.round(xong/d.cau.length*100)}%"></i></div>
     <div class="banso">${d.cau.map((_,i)=>`<button class="oso ${P.traloi[i]!==undefined&&P.traloi[i]!==""?"xong":""} ${i===P.idx?"dangxem":""}" data-toi="${i}">${i+1}</button>`).join("")}</div>
     <div class="the cot" style="gap:14px">
-      <div class="hang" style="gap:8px"><span class="chip">Câu ${P.idx+1}</span><span class="chip vang">${c.loai==="tn"?"Trắc nghiệm":"Điền đáp án"}</span></div>
+      <div class="hang" style="gap:8px">
+        <span class="chip">Câu ${P.idx+1}</span>
+        ${c.bai?`<span class="chip">${esc(c.bai)}</span>`:""}
+        <span class="chip vang">${tenLoaiCau(c.loai)}</span>
+      </div>
       <div style="font-size:1.05rem">${c.de}</div>
-      ${c.loai==="tn"
+      ${c.loai==="tuluan"
+        ? `<div>
+             <p class="mo-chu" style="margin-bottom:10px">Câu chứng minh — em làm ra giấy. Nộp bài xong sẽ có lời giải để đối chiếu, rồi em tự chấm câu này.</p>
+             <label class="nhan" for="oTuLuan">Ghi lại hướng làm của em (không bắt buộc)</label>
+             <textarea id="oTuLuan" rows="3" placeholder="Ví dụ: dùng góc nội tiếp chắn nửa đường tròn…">${esc(P.traloi[P.idx]||"")}</textarea>
+           </div>`
+        : c.loai==="tn"
         ? `<div class="phuongan">${c.opts.map((o,j)=>`<label class="pa ${Number(P.traloi[P.idx])===j?"chon":""}">
              <input type="radio" name="pa" value="${j}" ${Number(P.traloi[P.idx])===j?"checked":""}>
              <span class="ma">${chuCai(j)}.</span><span>${o}</span></label>`).join("")}</div>`
@@ -683,13 +1041,21 @@ function manXemLai(){
     </div>
     ${d.cau.map((c,i)=>{
       const tl=lan.traloi[i]; const ok=dungKhong(c,tl);
+      const chuaCham = c.loai==="tuluan" && tl!=="1" && tl!=="0";
       return `<div class="the cot hien cho" style="gap:12px">
         <div class="hang" style="gap:8px">
           <span class="chip">Câu ${i+1}</span>
-          <span class="chip ${ok?"xanh":""}" style="${ok?"":"background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)"}">${ok?"Đúng":"Sai"}</span>
+          ${c.bai?`<span class="chip">${esc(c.bai)}</span>`:""}
+          ${chuaCham
+            ? `<span class="chip vang">Chưa chấm</span>`
+            : `<span class="chip ${ok?"xanh":""}" style="${ok?"":"background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)"}">${ok?"Đúng":"Sai"}</span>`}
         </div>
         <div style="font-size:1.03rem">${c.de}</div>
-        ${c.loai==="tn"
+        ${c.loai==="tuluan"
+          ? (tl && tl!=="1" && tl!=="0"
+              ? `<div><div class="nhan2 mo-chu">Hướng làm em ghi lại</div><div class="bai-giang">${esc(tl)}</div></div>`
+              : "")
+          : c.loai==="tn"
           ? `<div class="phuongan">${c.opts.map((o,j)=>{
               const la=j===c.dap, chon=Number(tl)===j;
               return `<div class="pa ${la?"pa-dung":""} ${chon&&!la?"pa-sai":""}">
@@ -701,6 +1067,11 @@ function manXemLai(){
               <div><div class="nhan2 mo-chu">Đáp án</div><strong>${esc((c.dap||[]).join(" hoặc "))}</strong></div>
             </div>`}
         <div class="giai"><div class="nhanlabel">Lời giải</div><div>${c.giai||"(chưa có lời giải)"}</div></div>
+        ${c.loai==="tuluan"? `<div class="hang" style="gap:8px;align-items:center">
+          <span class="nhan2 mo-chu">${P.vai==="gv"?"Gia sư chấm:":"Đối chiếu lời giải rồi tự chấm:"}</span>
+          <button class="nut nho ${tl==="1"?"chinh":"mo"}" data-cham="${i}" data-cham-ok="1">Đúng</button>
+          <button class="nut nho ${tl==="0"?"chinh":"mo"}" data-cham="${i}" data-cham-ok="0">Chưa đúng</button>
+        </div>`:""}
       </div>`;
     }).join("")}
     <div class="hang">
@@ -716,12 +1087,191 @@ function manGiaSu(){
   return `<section class="man"><div class="wrap cot" style="gap:20px">
     <div class="tab hien cho">
       <button data-tabgv="lop" class="${t==="lop"?"dang":""}">Lớp của tôi</button>
+      <button data-tabgv="yeu" class="${t==="yeu"?"dang":""}">Điểm yếu</button>
+      <button data-tabgv="baigiang" class="${t==="baigiang"?"dang":""}">Bài giảng</button>
       <button data-tabgv="de" class="${t==="de"?"dang":""}">Đề</button>
       <button data-tabgv="soan" class="${t==="soan"?"dang":""}">Soạn đề mới</button>
       <button data-tabgv="caidat" class="${t==="caidat"?"dang":""}">Sao lưu &amp; PIN</button>
     </div>
-    ${t==="lop"?gvLop():t==="de"?gvDe():t==="soan"?gvSoan():gvCaiDat()}
+    ${t==="lop"?gvLop():t==="yeu"?gvYeu():t==="baigiang"?gvBaiGiang()
+      :t==="de"?gvDe():t==="soan"?gvSoan():gvCaiDat()}
   </div></section>`;
+}
+
+/* ---- Điểm yếu ----
+   Hai câu hỏi gia sư cần trả lời: ai yếu chuyên đề nào, và câu nào cả lớp hay sai.
+   Cả hai tính lại từ sổ lanlam nên luôn khớp với bài làm mới nhất. */
+function thongKeCauSai(){
+  /* Mỗi câu của mỗi đề: bao nhiêu em làm, bao nhiêu em sai. */
+  const ds=[];
+  deTatCa().forEach(d=>{
+    (d.cau||[]).forEach((c,i)=>{
+      const luot=(S.lanlam||[]).filter(l=>l.deId===d.id);
+      if(!luot.length) return;
+      const sai=luot.filter(l=>!dungKhong(c,(l.traloi||{})[i]));
+      if(!sai.length) return;
+      ds.push({
+        de:d, cau:c, idx:i,
+        tong:luot.length, sai:sai.length,
+        ai:sai.map(l=>{const h=timHS(l.hsId);return h?h.ten:"(đã xoá)";})
+      });
+    });
+  });
+  return ds.sort((a,b)=> (b.sai/b.tong)-(a.sai/a.tong) || b.sai-a.sai);
+}
+
+function gvYeu(){
+  const hs=S.hocsinh||[];
+  const cauSai=thongKeCauSai();
+  return `<div class="cot" style="gap:20px">
+    <div class="hien cho"><h1>Điểm yếu</h1>
+      <p class="mo-chu" style="margin-top:6px">Từng em yếu chuyên đề nào, và câu nào cả lớp hay sai nhất.</p>
+    </div>
+
+    ${hs.length? hs.map(h=>{
+      const tk=thongKeChuyenDe(h.id);
+      const hang=Object.keys(tk).map(ten=>({ten:ten,...tk[ten],pt:Math.round(tk[ten].dung/tk[ten].tong*100)}))
+        .filter(x=>x.tong>0).sort((a,b)=>a.pt-b.pt);
+      if(!hang.length) return `<div class="the hien cho"><h3>${esc(h.ten)}</h3><p class="mo-chu" style="margin-top:8px">Chưa làm bài nào.</p></div>`;
+      const yeu=hang.filter(x=>x.pt<70);
+      return `<div class="the cot hien cho" style="gap:12px">
+        <div class="hang giua">
+          <h3>${esc(h.ten)}</h3>
+          <button class="nut nho mo" data-xemhs="${h.id}">Xem bài của em này</button>
+        </div>
+        ${yeu.length? `<p class="mo-chu">Cần ôn thêm: ${yeu.map(x=>esc(x.ten)+" ("+x.pt+"%)").join(" · ")}</p>`
+                    : `<p class="mo-chu">Chưa có chuyên đề nào dưới 70%.</p>`}
+        <div class="cuonngang"><table>
+          <thead><tr><th>Chuyên đề</th><th class="so">Đúng</th><th class="so">Tỉ lệ</th><th style="min-width:9rem"></th><th></th></tr></thead>
+          <tbody>${hang.map(x=>`<tr>
+            <td>${esc(x.ten)}</td>
+            <td class="so">${x.dung}/${x.tong}</td>
+            <td class="so"><strong style="color:${x.pt>=80?"var(--ok)":x.pt>=50?"var(--accent)":"var(--bad)"}">${x.pt}%</strong></td>
+            <td><div class="thanh"><i class="${x.pt>=80?"tot":x.pt>=50?"vua":"kem"}" style="width:${x.pt}%"></i></div></td>
+            <td>${baiGiang(x.ten)?`<button class="nut nho mo" data-bg="${esc(x.ten)}">Bài giảng</button>`:""}</td>
+          </tr>`).join("")}</tbody>
+        </table></div>
+      </div>`;
+    }).join("") : `<div class="the trong hien cho">Chưa có học sinh nào.</div>`}
+
+    ${cauSai.length? `<div class="the cot hien cho" style="gap:12px">
+      <h3>Câu cả lớp hay sai</h3>
+      <p class="mo-chu">Xếp theo tỉ lệ sai. Bấm Sửa để đổi đề bài, đáp án hoặc lời giải của câu đó.</p>
+      <div class="cuonngang"><table>
+        <thead><tr><th>Đề</th><th>Câu</th><th>Chuyên đề</th><th class="so">Sai</th><th>Em nào sai</th><th></th></tr></thead>
+        <tbody>${cauSai.slice(0,30).map(x=>`<tr>
+          <td>${esc(x.de.ten)}</td>
+          <td class="so">${x.idx+1}${x.cau.bai?" ("+esc(x.cau.bai)+")":""}</td>
+          <td class="mo-chu">${esc(x.cau.cd||"")}</td>
+          <td class="so"><strong style="color:var(--bad)">${x.sai}/${x.tong}</strong></td>
+          <td class="mo-chu">${esc([...new Set(x.ai)].join(", "))}</td>
+          <td><button class="nut nho mo" data-sua="${esc(x.de.id)}|${x.idx}">Sửa</button></td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+    </div>`:`<div class="the trong hien cho">Chưa đủ bài làm để thống kê câu hay sai.</div>`}
+
+    <div id="khungSuaCau"></div>
+  </div>`;
+}
+
+/* ---- Sửa một câu ngay trên web ----
+   Sửa câu của đề mẫu thì chép cả đề sang S.decks rồi sửa trên bản chép, để đề gốc
+   trong data/de.js không bị đụng và bản sửa đi theo cơ chế đồng bộ của đề gia sư. */
+function suaCauHTML(deId,idx){
+  const d=timDe(deId); if(!d) return "";
+  const c=d.cau[idx]; if(!c) return "";
+  const laChep=(S.decks||[]).some(x=>x.id===deId);
+  return `<div class="the cot" style="gap:12px" id="formSuaCau">
+    <div class="hang giua">
+      <h3>Sửa câu ${idx+1} — ${esc(d.ten)}</h3>
+      <button class="nut nho mo" id="suaDong">Đóng</button>
+    </div>
+    ${laChep?"":`<p class="mo-chu">Đây là đề mẫu lấy từ đề thật. Lưu lại sẽ tạo một bản sửa riêng của lớp mình, đề gốc vẫn giữ nguyên.</p>`}
+    <div>
+      <label class="nhan" for="scDe">Đề bài</label>
+      <textarea id="scDe" rows="4" spellcheck="false">${esc(c.de||"")}</textarea>
+    </div>
+    <div class="luoi" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      <div><label class="nhan" for="scCd">Chuyên đề</label><input type="text" id="scCd" value="${esc(c.cd||"")}"></div>
+      <div><label class="nhan" for="scBai">Nhãn phần</label><input type="text" id="scBai" value="${esc(c.bai||"")}" placeholder="Bài I"></div>
+    </div>
+    ${c.loai==="tn"
+      ? `<div>
+          <label class="nhan" for="scOpts">Phương án (mỗi dòng một phương án)</label>
+          <textarea id="scOpts" rows="4" spellcheck="false">${esc((c.opts||[]).join("\n"))}</textarea>
+          <label class="nhan" for="scDap" style="margin-top:10px">Phương án đúng (A, B, C hoặc D)</label>
+          <input type="text" id="scDap" value="${chuCai(c.dap||0)}" maxlength="1" style="max-width:6rem">
+        </div>`
+      : c.loai==="dien"
+        ? `<div><label class="nhan" for="scDap">Đáp án (nhiều cách viết ngăn bằng <code>;;</code>)</label>
+            <input type="text" id="scDap" value="${esc((c.dap||[]).join(" ;; "))}"></div>`
+        : `<p class="mo-chu">Câu tự luận — chỉ có đề bài và lời giải, không có đáp án để chấm máy.</p>`}
+    <div>
+      <label class="nhan" for="scGiai">Lời giải</label>
+      <textarea id="scGiai" rows="6" spellcheck="false">${esc(c.giai||"")}</textarea>
+    </div>
+    <div class="hang">
+      <button class="nut chinh" id="scLuu" data-sualuu="${esc(deId)}|${idx}">Lưu câu này</button>
+      <span id="scBao" class="mo-chu"></span>
+    </div>
+  </div>`;
+}
+
+function luuSuaCau(deId,idx){
+  S.decks=S.decks||[];
+  let d=S.decks.find(x=>x.id===deId);
+  if(!d){
+    const goc=DE_MAC_DINH.find(x=>x.id===deId);
+    if(!goc) return false;
+    d=JSON.parse(JSON.stringify(goc));
+    S.decks.push(d);
+  }
+  const c=d.cau[idx]; if(!c) return false;
+  const lay=id=>{const o=el(id);return o?o.value:undefined;};
+  const de=lay("scDe"); if(de!==undefined) c.de=de.trim();
+  const cd=lay("scCd"); if(cd!==undefined) c.cd=cd.trim();
+  const bai=lay("scBai"); if(bai!==undefined){ const b=bai.trim(); if(b) c.bai=b; else delete c.bai; }
+  const giai=lay("scGiai"); if(giai!==undefined) c.giai=giai;
+  if(c.loai==="tn"){
+    const o=lay("scOpts");
+    if(o!==undefined){
+      const ds=o.split("\n").map(x=>x.trim()).filter(Boolean);
+      if(ds.length>=2) c.opts=ds;
+    }
+    const dp=(lay("scDap")||"").trim().toUpperCase();
+    const j=dp.charCodeAt(0)-65;
+    if(j>=0 && j<c.opts.length) c.dap=j;
+  }else if(c.loai==="dien"){
+    const dp=lay("scDap");
+    if(dp!==undefined){
+      const ds=dp.split(";;").map(x=>x.trim()).filter(Boolean);
+      if(ds.length) c.dap=ds;
+    }
+  }
+  d.sua=Date.now();
+  luu(true);
+  return true;
+}
+
+function gvBaiGiang(){
+  const ds = Array.isArray(window.BAI_GIANG)? window.BAI_GIANG : [];
+  const cds = chuyenDeTatCa();
+  return `<div class="cot" style="gap:20px">
+    <div class="hien cho"><h1>Bài giảng</h1>
+      <p class="mo-chu" style="margin-top:6px">Lý thuyết, công thức và ví dụ mẫu của từng chuyên đề, để chiếu lên giảng cho học sinh. Ví dụ đều lấy từ đề thật đã nạp.</p>
+    </div>
+    ${ds.length? `<div class="luoi">${ds.map(b=>{
+      const cd=cds.find(x=>x.ten===b.ten);
+      return `<div class="the bam cot hien cho" style="gap:10px">
+        <h3>${esc(b.ten)}</h3>
+        <p class="nguon-de">${esc(b.tom||"")}</p>
+        <p class="mo-chu so">${(b.muc||[]).length} mục${cd?` · ${cd.cau.length} câu luyện`:""}</p>
+        <div class="hang" style="margin-top:auto">
+          <button class="nut chinh" data-bg="${esc(b.ten)}">Mở bài giảng</button>
+        </div>
+      </div>`;}).join("")}</div>`
+    : `<div class="the trong hien cho">Chưa có bài giảng nào trong <code>data/baigiang.js</code>.</div>`}
+  </div>`;
 }
 function gvLop(){
   const hs=S.hocsinh||[], lan=(S.lanlam||[]).slice().sort((a,b)=>b.at-a.at);
@@ -930,6 +1480,84 @@ function ganSuKien(){
   n.querySelectorAll("[data-xem]").forEach(b=>b.onclick=()=>{P.xemLanId=b.dataset.xem;P.man="xemlai";ve();});
   n.querySelectorAll("[data-tabgv]").forEach(b=>b.onclick=()=>{P.tabGV=b.dataset.tabgv;ve();});
   n.querySelectorAll("[data-tabdn]").forEach(b=>b.onclick=()=>{P.tabDN=b.dataset.tabdn;ve();});
+  n.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>batDauChuyenDe(b.dataset.cd));
+  n.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{P.bgTen=b.dataset.bg;P.man="baigiang";ve();});
+  n.querySelectorAll("[data-xemhs]").forEach(b=>b.onclick=()=>{
+    /* Gia sư mở bài gần nhất của một em, để xem em sai chỗ nào. */
+    const c=(S.lanlam||[]).filter(l=>l.hsId===b.dataset.xemhs && l.deId).sort((a,b2)=>b2.at-a.at);
+    if(!c.length) return;
+    P.xemLanId=c[0].id; P.man="xemlai"; ve();
+  });
+
+  /* Sửa câu ngay trên web */
+  n.querySelectorAll("[data-sua]").forEach(b=>b.onclick=()=>{
+    const [deId,idx]=b.dataset.sua.split("|");
+    const k=el("khungSuaCau"); if(!k) return;
+    k.innerHTML=suaCauHTML(deId,Number(idx));
+    veToan(k);
+    ganSuKien();
+    k.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  const scDong=el("suaDong");
+  if(scDong) scDong.onclick=()=>{ const k=el("khungSuaCau"); if(k) k.innerHTML=""; };
+  const scLuu=el("scLuu");
+  if(scLuu) scLuu.onclick=()=>{
+    const [deId,idx]=scLuu.dataset.sualuu.split("|");
+    const bao=el("scBao");
+    if(luuSuaCau(deId,Number(idx))){
+      if(bao){ bao.textContent="Đã lưu."; bao.style.color="var(--ok)"; }
+      setTimeout(ve,600);
+    }else if(bao){ bao.textContent="Không lưu được câu này."; bao.style.color="var(--bad)"; }
+  };
+
+  /* Chấm tay câu tự luận trong bài đã nộp, rồi tính lại số câu đúng. */
+  n.querySelectorAll("[data-cham]").forEach(b=>b.onclick=()=>{
+    const lan=(S.lanlam||[]).find(l=>l.id===P.xemLanId); if(!lan) return;
+    const d=timDe(lan.deId); if(!d) return;
+    lan.traloi=lan.traloi||{};
+    lan.traloi[b.dataset.cham]=b.dataset.chamOk;
+    lan.dung=d.cau.filter((c,i)=>dungKhong(c,lan.traloi[i])).length;
+    luu(true); ve();
+  });
+
+  /* luyện chuyên đề */
+  const ph=P.cdPhien;
+  const ghiTL=()=>{
+    const o=el("oDienCD");
+    if(o) P.cdPhien.tl=o.value;
+    else { const r=n.querySelector('input[name="pa"]:checked'); if(r) P.cdPhien.tl=r.value; }
+  };
+  n.querySelectorAll('.pa input[name="pa"]').forEach(r=>r.onchange=()=>{ P.cdPhien.tl=r.value; ve(); });
+  const oCD=el("oDienCD");
+  if(oCD) oCD.oninput=()=>{ P.cdPhien.tl=oCD.value; };
+  const kiem=el("cdKiem");
+  if(kiem) kiem.onclick=()=>{
+    const c=ph.cau[ph.idx];
+    /* Câu tự luận chỉ mở lời giải, chưa chấm — học sinh tự chấm ở bước sau. */
+    if(c.loai==="tuluan"){ P.cdPhien.tl=""; P.cdPhien.daKiem=true; ve(); return; }
+    ghiTL();
+    if(P.cdPhien.tl===undefined || P.cdPhien.tl===""){ if(oCD) oCD.focus(); return; }
+    P.cdPhien.kq[ph.idx]=dungKhong(c,P.cdPhien.tl);
+    P.cdPhien.daKiem=true; ve();
+  };
+  const tuDung=el("tuDung");
+  if(tuDung) tuDung.onclick=()=>{ P.cdPhien.tl="1"; P.cdPhien.kq[ph.idx]=true; ve(); };
+  const tuSai=el("tuSai");
+  if(tuSai) tuSai.onclick=()=>{ P.cdPhien.tl="0"; P.cdPhien.kq[ph.idx]=false; ve(); };
+  const boQua=el("cdBoQua");
+  if(boQua) boQua.onclick=()=>{
+    P.cdPhien.tl=""; P.cdPhien.kq[ph.idx]=false; P.cdPhien.daKiem=true; ve();
+  };
+  const tiep=el("cdTiep");
+  if(tiep) tiep.onclick=()=>{
+    P.cdPhien.idx++; P.cdPhien.tl=""; P.cdPhien.daKiem=false;
+    if(P.cdPhien.idx>=P.cdPhien.cau.length) ghiLuotChuyenDe();
+    ve();
+  };
+  const lai=el("luyenLai");
+  if(lai) lai.onclick=()=>batDauChuyenDe(ph.ten);
+  const thoatCD=el("thoatCD");
+  if(thoatCD) thoatCD.onclick=()=>{ P.cdPhien=null; P.man="chuyende"; ve(); };
 
   const them=el("themHS");
   if(them) them.onclick=()=>{
@@ -966,6 +1594,11 @@ function ganSuKien(){
     oD.onblur=()=>{luuNhap();};
     oD.onkeydown=e=>{ if(e.key==="Enter"){ghiCauHienTai();const d=timDe(P.deId);if(P.idx<d.cau.length-1){P.idx++;ve();}else el("nopBai").click();} };
     oD.focus();
+  }
+  const oT=el("oTuLuan");
+  if(oT){
+    oT.oninput=()=>{P.traloi[P.idx]=oT.value;};
+    oT.onblur=()=>{luuNhap();};
   }
   const nop=el("nopBai"); if(nop) nop.onclick=()=>{ghiCauHienTai();nopBai(false);};
   const tam=el("tamDung"); if(tam) tam.onclick=()=>{ghiCauHienTai();luuNhap();clearInterval(dongHoTimer);P.man="luyende";ve();};
@@ -1056,6 +1689,7 @@ function ganSuKien(){
 }
 function ghiCauHienTai(){
   const oD=el("oDien"); if(oD) P.traloi[P.idx]=oD.value;
+  const oT=el("oTuLuan"); if(oT) P.traloi[P.idx]=oT.value;
   const r=document.querySelector('input[name="pa"]:checked'); if(r) P.traloi[P.idx]=r.value;
   luuNhap();
 }

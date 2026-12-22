@@ -3,21 +3,55 @@
 Web luyện đề Toán cho lớp gia sư. Một trang HTML tĩnh, không framework, không bước build,
 chạy miễn phí trên GitHub Pages. Dữ liệu lưu ngay trên máy người dùng bằng `localStorage`.
 
+## Kho đề
+
+Đề trong `data/de.js` **chép từ đề thật của các trường Hà Nội**, tải từ
+[thcs.toanmath.com](https://thcs.toanmath.com/), không có câu nào tự nghĩ ra.
+Đáp án và lời giải bám theo hướng dẫn chấm đi kèm đề gốc. Mỗi đề ghi rõ nguồn ở
+trường `nguon` và nguồn đó hiện ngay dưới tên đề trên web.
+
+| Đề | Nguồn |
+| --- | --- |
+| Thi thử vào 10 lần 1 | THCS Chương Mỹ 1, Hà Nội — năm học 2027 – 2028, thi 10/2026 |
+| Giữa kì 2 | THCS Nghĩa Tân, Hà Nội — năm học 2025 – 2026 |
+| Cuối kì 2 | THCS Ngô Gia Tự, Hà Nội — năm học 2025 – 2026, thi 07/04/2026 |
+| Cuối kì 2 | THCS Hát Môn, Hà Nội — năm học 2025 – 2026, đề chính thức |
+
+Cả bốn đề theo đúng form Hà Nội: 5 bài, từ thống kê — xác suất, rút gọn biểu thức,
+lập phương trình, hình tròn, hình trụ — nón — cầu, đến bài tối ưu cuối đề.
+
+Hai chỗ phải thay đổi so với đề gốc, đã ghi rõ trong file:
+
+- Câu nào bắt đọc số liệu từ biểu đồ in kèm thì số liệu của biểu đồ được chép thẳng
+  vào đề bài (đúng số của đề gốc, lấy từ hướng dẫn chấm), và câu đó ghi
+  "theo biểu đồ của đề gốc".
+- Câu chứng minh (`loai:"tuluan"`) web không chấm máy được: học sinh làm ra giấy,
+  đọc lời giải rồi tự chấm Đúng / Chưa đúng; gia sư chấm lại được bất cứ lúc nào.
+
 ## Làm được gì
 
 **Học sinh**
 
 - Chọn tên để vào, không cần mật khẩu.
+- Bốn mục: Luyện đề, Chuyên đề, Kết quả, Thống kê.
 - Làm đề có đồng hồ đếm ngược, thanh tiến độ và bảng số câu.
 - Bài làm dở được giữ lại, mở ra là làm tiếp.
 - Nộp bài thì chấm ngay, cho điểm trên thang 10 và hiện lời giải từng câu.
-- Trang "Kết quả của tôi": số bài, điểm trung bình, điểm cao nhất, lịch sử từng lượt.
+- Luyện riêng từng chuyên đề, không tính giờ, trả lời xong thấy ngay lời giải.
+- Mở bài giảng của chuyên đề để đọc lại lý thuyết và ví dụ mẫu.
+- Thống kê: tỉ lệ đúng từng chuyên đề, biểu đồ điểm các đề gần đây, gợi ý nên ôn thêm gì.
 
 **Gia sư** (vào bằng mã PIN, mặc định `1234`)
 
 - Bảng điểm cả lớp: số bài, điểm trung bình, điểm cao nhất của từng học sinh.
-- Xem lại bài làm của bất kỳ lượt nào.
-- Xem toàn bộ đề kèm đáp án và lời giải.
+- **Điểm yếu**: từng em yếu chuyên đề nào (có thanh tỉ lệ), và câu nào cả lớp hay sai
+  nhất — kèm tên những em sai câu đó.
+- **Bài giảng**: lý thuyết, công thức, ví dụ mẫu và lỗi hay mắc của từng chuyên đề,
+  để chiếu lên giảng. Ví dụ đều lấy từ đề thật đã nạp.
+- **Sửa câu ngay trên web**: đổi đề bài, phương án, đáp án, lời giải, nhãn chuyên đề.
+  Sửa câu của đề mẫu sẽ tạo một bản riêng của lớp, đề gốc trong `data/de.js` giữ nguyên.
+- Chấm tay câu tự luận trong bài học sinh đã nộp, điểm tự tính lại.
+- Xem lại bài làm của bất kỳ lượt nào, xem toàn bộ đề kèm đáp án và lời giải.
 - Soạn đề mới ngay trên web.
 - Sao lưu và khôi phục dữ liệu để chuyển sang máy khác.
 - Đổi PIN, xoá học sinh, xoá đề tự soạn.
@@ -30,7 +64,8 @@ và tôn trọng `prefers-reduced-motion`. Cài được lên màn hình chính 
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `index.html` | Toàn bộ giao diện, CSS và logic |
-| `data/de.js` | Kho đề, gán vào `window.DE_TOAN` |
+| `data/de.js` | Kho đề (chép từ đề thật Hà Nội), gán vào `window.DE_TOAN` |
+| `data/baigiang.js` | Bài giảng từng chuyên đề, gán vào `window.BAI_GIANG` |
 | `assets/sync.js` | Đồng bộ nhiều máy qua Firestore |
 | `assets/firebase-config.js` | Cấu hình Firebase, để trống thì tắt đồng bộ |
 | `firestore.rules` | Luật bảo mật, dán vào Firebase console |
