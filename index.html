@@ -213,6 +213,44 @@ section.man{padding:28px 0 60px}
 }
 .logo-tron > span{display:block;transform:translateY(-.05em)}
 
+/* ---- cột đăng nhập: hẹp, căn giữa ---- */
+.login{max-width:25rem;margin:3vh auto 0;display:flex;flex-direction:column;gap:18px}
+.login .hero{text-align:center}
+.login .hero h1{font-size:clamp(30px,5vw,40px);margin:0}
+.login .sub{color:var(--muted);font-size:14.5px;margin-top:6px}
+.cham-ngon{
+  font-family:var(--chu-long);font-style:italic;font-weight:500;
+  font-size:19px;line-height:1.45;color:var(--ink2);
+  max-width:20em;margin:14px auto 0;
+}
+.nguoi-noi{font-size:13px;color:var(--muted);margin-top:7px}
+.login .the{padding:26px 24px}
+
+.doi-vai{
+  display:flex;gap:3px;padding:3px;margin:0 auto 20px;width:max-content;
+  border-radius:999px;background:color-mix(in srgb,var(--bg2) 75%,transparent);
+  border:1px solid var(--line);
+}
+.doi-vai button{
+  font:inherit;font-size:14.5px;border:none;background:none;color:var(--muted);
+  padding:8px 22px;border-radius:999px;cursor:pointer;
+  transition:background .25s,color .25s,box-shadow .25s;
+}
+.doi-vai button:hover{color:var(--ink2)}
+.doi-vai button.dang{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+
+.nut.rong{width:100%;justify-content:center}
+.nut.giua-hs{justify-content:space-between}
+.ds-hs{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.goi-y{color:var(--muted);font-size:13px;line-height:1.5;margin-top:12px}
+.loi-nho{color:var(--bad);font-size:13px;margin-top:8px}
+.phan-cach{
+  display:flex;align-items:center;gap:12px;
+  color:var(--muted);font-size:12.5px;margin:0 0 16px;
+}
+.phan-cach::before,.phan-cach::after{content:"";flex:1;height:1px;background:var(--line)}
+.duoi-the{text-align:center;color:var(--muted);font-size:13px}
+
 /* ---- ô số câu ---- */
 .banso{display:flex;flex-wrap:wrap;gap:7px}
 .oso{
@@ -466,48 +504,51 @@ function noiDungMan(){
 /* ---- Đăng nhập ---- */
 function manDangNhap(){
   const hs=S.hocsinh||[];
+  const laGV = P.tabDN==="gv";
+  const soCau = deTatCa().reduce((t,d)=>t+d.cau.length,0);
   return `<div class="login-bg" id="nenLogin"></div>
-  <section class="man man-dangnhap"><div class="wrap cot" style="gap:22px">
-    <div class="hien cho" style="max-width:40rem;text-align:center;margin:4vh auto 0">
+  <section class="man man-dangnhap"><div class="wrap"><div class="login">
+    <div class="hero hien cho">
       <span class="logo-tron" aria-hidden="true"><span>S</span></span>
       <h1>Luyện đề Toán</h1>
-      <p class="mo-chu" style="margin-top:8px">Chọn tên để vào làm đề. Bài làm, điểm và lời giải đều lưu lại để buổi sau xem lại.</p>
+      <p class="sub">Luyện đề Toán 8, Toán 9 và ôn thi vào 10</p>
+      <p class="cham-ngon">Cách duy nhất để học toán là làm toán.</p>
+      <p class="nguoi-noi">— Paul Halmos</p>
     </div>
-    <div class="luoi hien cho">
-      <div class="the cot">
-        <h2>Học sinh</h2>
-        ${hs.length? `<div class="cot" style="gap:8px">${hs.map(h=>`
-          <button class="nut" data-vao="${h.id}" style="justify-content:space-between;width:100%">
-            <span>${esc(h.ten)}</span>
-            <span class="mo-chu so">${(S.lanlam||[]).filter(l=>l.hsId===h.id).length} bài</span>
-          </button>`).join("")}</div>` : `<p class="mo-chu">Chưa có học sinh nào. Nhập tên bên dưới để bắt đầu.</p>`}
-        <div>
-          <label class="nhan" for="tenMoi">Thêm học sinh mới</label>
-          <div class="hang" style="gap:8px;flex-wrap:nowrap">
-            <input type="text" id="tenMoi" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="off">
-            <button class="nut chinh" id="themHS">Thêm</button>
-          </div>
-        </div>
-      </div>
-      <div class="the cot">
-        <h2>Gia sư</h2>
-        <p class="mo-chu">Xem điểm cả lớp, soạn đề mới và sao lưu dữ liệu.</p>
-        <div>
-          <label class="nhan" for="pinGV">Mã PIN</label>
-          <div class="hang" style="gap:8px;flex-wrap:nowrap">
-            <input type="password" id="pinGV" placeholder="PIN" autocomplete="off" inputmode="numeric">
-            <button class="nut chinh" id="vaoGV">Vào</button>
-          </div>
-          <p class="mo-chu" style="margin-top:8px">PIN mặc định là 1234, đổi được trong trang gia sư.</p>
-          <p id="loiPin" class="mo-chu" style="color:var(--bad);margin-top:6px"></p>
-        </div>
-      </div>
-    </div>
+
     <div class="the hien cho">
-      <h3>Có sẵn ${deTatCa().length} đề</h3>
-      <p class="mo-chu" style="margin-top:6px">${deTatCa().map(d=>esc(d.ten)+" ("+d.cau.length+" câu)").join(" · ")}</p>
+      <div class="doi-vai" role="tablist">
+        <button role="tab" data-tabdn="hs" class="${laGV?"":"dang"}" aria-selected="${!laGV}">Học sinh</button>
+        <button role="tab" data-tabdn="gv" class="${laGV?"dang":""}" aria-selected="${laGV}">Gia sư</button>
+      </div>
+
+      ${laGV ? `
+      <label class="nhan" for="pinGV">Mã PIN</label>
+      <input type="password" id="pinGV" placeholder="Nhập PIN" autocomplete="current-password" inputmode="numeric">
+      <button class="nut chinh rong" id="vaoGV" style="margin-top:12px">Vào trang gia sư</button>
+      <p id="loiPin" class="loi-nho"></p>
+      <p class="goi-y">Xem điểm cả lớp, soạn đề mới và sao lưu dữ liệu. PIN mặc định là 1234, đổi được bên trong.</p>
+      ` : `
+      ${hs.length ? `
+      <label class="nhan">Chọn tên của em</label>
+      <div class="ds-hs">${hs.map(h=>{
+        const n=(S.lanlam||[]).filter(l=>l.hsId===h.id).length;
+        return `<button class="nut rong giua-hs" data-vao="${h.id}">
+          <span>${esc(h.ten)}</span>
+          <span class="mo-chu so">${n? n+" bài":"chưa làm"}</span>
+        </button>`;}).join("")}</div>
+      <p class="phan-cach"><span>chưa có tên trong danh sách?</span></p>
+      ` : `<p class="goi-y" style="margin-top:0">Chưa có ai trong lớp. Nhập tên để bắt đầu.</p>`}
+      <label class="nhan" for="tenMoi">Họ và tên</label>
+      <div class="hang" style="gap:8px;flex-wrap:nowrap">
+        <input type="text" id="tenMoi" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="off">
+        <button class="nut chinh" id="themHS">Tạo</button>
+      </div>
+      `}
     </div>
-  </div></section>`;
+
+    <p class="duoi-the">${deTatCa().length} đề · ${soCau} câu · có lời giải từng câu</p>
+  </div></div></section>`;
 }
 
 /* ---- Danh sách đề ---- */
@@ -887,6 +928,7 @@ function ganSuKien(){
   n.querySelectorAll("[data-lam]").forEach(b=>b.onclick=()=>batDauLam(b.dataset.lam));
   n.querySelectorAll("[data-xem]").forEach(b=>b.onclick=()=>{P.xemLanId=b.dataset.xem;P.man="xemlai";ve();});
   n.querySelectorAll("[data-tabgv]").forEach(b=>b.onclick=()=>{P.tabGV=b.dataset.tabgv;ve();});
+  n.querySelectorAll("[data-tabdn]").forEach(b=>b.onclick=()=>{P.tabDN=b.dataset.tabdn;ve();});
 
   const them=el("themHS");
   if(them) them.onclick=()=>{
