@@ -1,12 +1,13 @@
 ﻿/* Service worker: cho phép mở web khi mất mạng.
-   QUAN TRỌNG: mỗi lần sửa data/de.js, data/baigiang.js hoặc index.html phải tăng
-   số ở CACHE (v8 -> v9 ...), nếu không học sinh vẫn thấy bản cũ. */
-const CACHE = "lt-toan-v9";
+   QUAN TRỌNG: mỗi lần sửa một file trong data/ hoặc index.html phải tăng
+   số ở CACHE (v9 -> v10 ...), nếu không học sinh vẫn thấy bản cũ. */
+const CACHE = "lt-toan-v10";
 const COT_LOI = [
   "./",
   "./index.html",
   "./data/de.js",
   "./data/baigiang.js",
+  "./data/giaotrinh.js",
   "./assets/firebase-config.js",
   "./assets/sync.js",
   "./manifest.webmanifest"

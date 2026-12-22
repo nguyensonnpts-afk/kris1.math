@@ -58,8 +58,15 @@ Hai chỗ phải thay đổi so với đề gốc, đã ghi rõ trong file:
 - Bảng điểm cả lớp: số bài, điểm trung bình, điểm cao nhất của từng học sinh.
 - **Điểm yếu**: từng em yếu chuyên đề nào (có thanh tỉ lệ), và câu nào cả lớp hay sai
   nhất — kèm tên những em sai câu đó.
-- **Bài giảng**: lý thuyết, công thức, ví dụ mẫu và lỗi hay mắc của từng chuyên đề,
-  để chiếu lên giảng. Ví dụ đều lấy từ đề thật đã nạp.
+- **Giáo trình**: 5 chương, 15 bài (Bài 18 – Bài 32) bám đúng mục lục sách giáo khoa
+  **Toán 9 Kết nối tri thức với cuộc sống, tập 2**. Bấm một bài là vào chế độ
+  **trình chiếu** toàn màn hình: chữ to đọc được từ cuối lớp, mỗi chương một tông màu,
+  chuyển slide bằng `←` `→` hoặc phím cách, `Esc` để thoát. Mỗi bài gồm các slide mở đầu,
+  lý thuyết, ghi nhớ, ví dụ mẫu, luyện tại lớp và lỗi hay mắc. Ví dụ lấy từ đề thật
+  của các trường Hà Nội đã nạp trong kho. Nội dung do gia sư soạn theo chuẩn kiến thức
+  của sách, không chép nguyên văn sách giáo khoa.
+- **Bài giảng**: lý thuyết, công thức, ví dụ mẫu và lỗi hay mắc của từng chuyên đề
+  ôn thi, gắn với thống kê điểm yếu. Ví dụ đều lấy từ đề thật đã nạp.
 - **Sửa câu ngay trên web**: đổi đề bài, phương án, đáp án, lời giải, nhãn chuyên đề.
   Sửa câu của đề mẫu sẽ tạo một bản riêng của lớp, đề gốc trong `data/de.js` giữ nguyên.
 - Chấm tay câu tự luận trong bài học sinh đã nộp, điểm tự tính lại.
@@ -78,6 +85,7 @@ và tôn trọng `prefers-reduced-motion`. Cài được lên màn hình chính 
 | `index.html` | Toàn bộ giao diện, CSS và logic |
 | `data/de.js` | Kho đề (chép từ đề thật Hà Nội), gán vào `window.DE_TOAN` |
 | `data/baigiang.js` | Bài giảng từng chuyên đề, gán vào `window.BAI_GIANG` |
+| `data/giaotrinh.js` | Giáo trình trình chiếu theo SGK, gán vào `window.GIAO_TRINH` |
 | `assets/sync.js` | Đồng bộ nhiều máy qua Firestore |
 | `assets/firebase-config.js` | Cấu hình Firebase, để trống thì tắt đồng bộ |
 | `firestore.rules` | Luật bảo mật, dán vào Firebase console |

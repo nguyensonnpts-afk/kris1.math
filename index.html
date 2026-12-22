@@ -181,6 +181,177 @@ label.nhan{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .mo-chu{color:var(--muted);font-size:13.5px}
 .so{font-variant-numeric:tabular-nums}
 
+/* ---- đầu mục một nhóm đề: chữ nhỏ in hoa + gạch ngang chạy hết dòng ---- */
+.dau-muc{display:flex;align-items:center;gap:14px}
+.dau-muc h2{
+  font-family:var(--sans);font-size:13px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;
+}
+.dau-muc .vach{flex:1;height:1px;background:var(--line)}
+.dau-muc .dem{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- thẻ đề: đều nhau, nút luôn nằm đáy, màu viền trên theo loại đề ---- */
+.luoi-de{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:stretch}
+.de-khaosat{--mau-de:var(--c-dai)}
+.de-giuaki2{--mau-de:var(--accent)}
+.de-cuoiki2{--mau-de:var(--c-so)}
+.de-vao10{--mau-de:var(--brand)}
+.de-khac{--mau-de:var(--c-khac)}
+.the-de{
+  position:relative;height:100%;display:flex;flex-direction:column;gap:11px;
+  padding:19px 20px 18px;overflow:hidden;
+}
+.the-de::before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--mau-de);
+}
+.the-de .loai-de{
+  font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--mau-de);
+}
+.the-de h3{font-size:19px;font-weight:600;line-height:1.28;letter-spacing:-.01em}
+.the-de .so-lieu{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;
+  font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.the-de .so-lieu b{color:var(--ink2);font-weight:600}
+.the-de .day{margin-top:auto;padding-top:5px}
+
+/* ---- nguồn đề: gập lại, mở ra khi cần, để thẻ không thành bức tường chữ ---- */
+.nguon{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.nguon summary{
+  cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;
+  color:var(--muted);transition:color .2s;user-select:none;
+}
+.nguon summary::-webkit-details-marker{display:none}
+.nguon summary::after{
+  content:"›";display:inline-block;font-size:16px;line-height:1;
+  transition:transform .25s var(--ease);
+}
+.nguon[open] summary::after{transform:rotate(90deg)}
+.nguon summary:hover{color:var(--ink2)}
+.nguon p{margin-top:8px;padding-left:10px;border-left:2px solid var(--line2)}
+
+/* ================= GIÁO TRÌNH & TRÌNH CHIẾU ================= */
+/* Tông màu của từng chương, dùng cho cả thẻ bài lẫn slide. */
+.ch-dai{--mau-ch:var(--c-dai);--mau-ch-nen:var(--c-dai-soft)}
+.ch-hinh{--mau-ch:var(--c-hinh);--mau-ch-nen:var(--c-hinh-soft)}
+.ch-so{--mau-ch:var(--c-so);--mau-ch-nen:var(--c-so-soft)}
+.ch-khac{--mau-ch:var(--c-khac);--mau-ch-nen:var(--c-khac-soft)}
+.ch-brand{--mau-ch:var(--brand);--mau-ch-nen:var(--brand-soft)}
+
+/* --- danh sách chương, bài --- */
+.bang-chuong{display:flex;flex-direction:column;gap:12px}
+.dau-chuong{display:flex;align-items:center;gap:12px}
+.so-chuong{
+  flex:none;display:grid;place-items:center;min-width:52px;height:30px;padding:0 10px;
+  border-radius:99px;background:var(--mau-ch-nen);color:var(--mau-ch);
+  font-size:13px;font-weight:700;letter-spacing:.05em;
+}
+.dau-chuong h2{font-size:19px;font-weight:600;font-family:var(--sans);letter-spacing:-.01em}
+.the-bai{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);
+  transition:border-color .25s,transform .25s var(--ease),box-shadow .25s;
+  text-align:left;width:100%;font:inherit;color:var(--ink);
+}
+.the-bai:hover{border-color:var(--mau-ch);transform:translateX(3px);box-shadow:var(--shadow-lg)}
+.the-bai .so-bai{
+  flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+  background:var(--mau-ch);color:var(--brand-ink);
+  font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;
+}
+.the-bai .noi{flex:1;min-width:0}
+.the-bai .ten-bai{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+.the-bai .dem-slide{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.the-bai .mui{color:var(--muted);font-size:20px;line-height:1;flex:none}
+
+/* --- màn trình chiếu --- */
+.chieu{
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+  background:var(--bg);
+}
+.chieu-dau{
+  flex:none;display:flex;align-items:center;gap:14px;
+  padding:14px 22px;border-bottom:1px solid var(--line);background:var(--card);
+}
+.chieu-dau .nhan-ch{
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mau-ch);
+}
+.chieu-dau .ten-ch{font-size:13.5px;color:var(--muted);min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chieu-dau .day{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.chieu-dem{
+  font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;
+  padding:4px 11px;border-radius:99px;background:var(--bg2);
+}
+.chieu-than{
+  flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;padding:min(6vh,54px) 24px;
+}
+.slide{width:100%;max-width:62rem;animation:slideVao .34s var(--ease) both}
+@keyframes slideVao{from{opacity:0;transform:translateY(16px)}}
+.slide .loai-slide{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;
+  padding:5px 14px;border-radius:99px;font-size:13px;font-weight:600;
+  background:var(--mau-ch-nen);color:var(--mau-ch);
+}
+.slide h2{
+  font-size:clamp(26px,3.6vw,40px);line-height:1.18;font-weight:600;
+  letter-spacing:-.02em;margin-bottom:22px;
+}
+.slide h2::after{
+  content:"";display:block;width:68px;height:4px;border-radius:99px;
+  background:var(--mau-ch);margin-top:16px;
+}
+.noi-slide{font-size:clamp(17px,1.6vw,21px);line-height:1.75;color:var(--ink2)}
+.noi-slide p{margin:0 0 14px}
+.noi-slide p:last-child{margin-bottom:0}
+.noi-slide strong{color:var(--ink);font-weight:600}
+.noi-slide em{color:var(--ink)}
+/* công thức đứng riêng một dòng, nền nhạt, chữ to */
+.noi-slide .ct{
+  text-align:center;margin:20px 0;padding:18px 20px;border-radius:14px;
+  background:var(--mau-ch-nen);font-size:1.18em;
+}
+/* câu chốt, có vạch màu bên trái */
+.noi-slide .nhan-manh{
+  margin:20px 0 14px;padding:13px 18px;border-left:4px solid var(--mau-ch);
+  border-radius:0 12px 12px 0;background:var(--bg2);color:var(--ink);
+}
+/* hai cột so sánh */
+.noi-slide .doi{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:16px}
+.noi-slide .doi > div{padding:18px 20px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.noi-slide .doi .dau{font-size:1.15em;font-weight:700;color:var(--mau-ch);margin-bottom:10px}
+/* bảng số liệu */
+.noi-slide .bang{border-collapse:collapse;width:100%;margin:18px 0;font-size:.95em}
+.noi-slide .bang th,.noi-slide .bang td{
+  border:1px solid var(--line2);padding:9px 12px;text-align:center;
+}
+.noi-slide .bang th{background:var(--mau-ch-nen);color:var(--mau-ch);font-weight:600;white-space:nowrap}
+.chieu-chan{
+  flex:none;display:flex;align-items:center;gap:12px;
+  padding:12px 22px;border-top:1px solid var(--line);background:var(--card);
+}
+.chieu-chan .cham{display:flex;gap:7px;flex:1;flex-wrap:wrap;justify-content:center}
+.chieu-chan .cham i{
+  width:9px;height:9px;border-radius:99px;background:var(--line2);cursor:pointer;
+  transition:background .25s,transform .25s var(--ease);
+}
+.chieu-chan .cham i.dang{background:var(--mau-ch);transform:scale(1.35)}
+.chieu-chan .cham i:hover{background:var(--mau-ch)}
+.phim-tat{font-size:12px;color:var(--muted)}
+@media (max-width:720px){
+  .chieu-dau .ten-ch,.phim-tat{display:none}
+  .chieu-than{padding:22px 16px}
+  .chieu-dau,.chieu-chan{padding:11px 14px}
+}
+@media print{
+  .chieu-dau,.chieu-chan{display:none}
+  .chieu{position:static}
+  .slide{page-break-after:always}
+}
+
 section.man{padding:28px 0 60px}
 
 /* ---- hiện dần khi cuộn ---- */
@@ -404,6 +575,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="data/de.js"></script>
 <script src="data/baigiang.js"></script>
+<script src="data/giaotrinh.js"></script>
 <script>
 /* ============ Kho đề ============ */
 /* Dữ liệu đề nằm ở data/de.js, nạp bằng thẻ script phía trên. */
@@ -442,7 +614,8 @@ function timDe(id){ return deTatCa().find(d=>d.id===id); }
 function timHS(id){ return (S.hocsinh||[]).find(h=>h.id===id); }
 
 /* ============ Phiên làm việc ============ */
-let P={man:"dangnhap", vai:null, hsId:null, deId:null, traloi:{}, conLai:0, idx:0, xemLanId:null, tabGV:"lop", bgTen:null};
+let P={man:"dangnhap", vai:null, hsId:null, deId:null, traloi:{}, conLai:0, idx:0, xemLanId:null, tabGV:"lop", bgTen:null,
+       gtCh:0, gtBai:0, slide:0};
 let dongHoTimer=null;
 
 /* ============ Tiện ích ============ */
@@ -558,6 +731,7 @@ function noiDungMan(){
     case "chuyende": return manChuyenDe();
     case "luyencd":  return manLuyenCD();
     case "baigiang": return manBaiGiang();
+    case "trinhchieu": return manTrinhChieu();
     case "ketqua":   return manKetQua();
     case "thongke":  return manThongKe();
     case "lambai":   return manLamBai();
@@ -623,26 +797,46 @@ const NHOM_DE=[
   ["khac","Đề gia sư soạn thêm"]
 ];
 function loaiDe(d){ return NHOM_DE.some(x=>x[0]===d.loai)? d.loai : "khac"; }
+/* Nhãn ngắn in trên thẻ, dùng khi tên đề không tách được phần loại đề. */
+const TEN_LOAI_NGAN={
+  khaosat:"Khảo sát", giuaki2:"Giữa kì 2", cuoiki2:"Cuối kì 2",
+  vao10:"Thi vào 10", khac:"Gia sư soạn"
+};
 
 function theDe(d,lan){
   const cua=lan.filter(l=>l.deId===d.id);
   const tot=cua.length?Math.max(...cua.map(l=>diem10(l.dung,l.tong))):null;
   const nhap=(S.nhap||{})[P.hsId+"|"+d.id];
   const tuluan=(d.cau||[]).filter(c=>c.loai==="tuluan").length;
-  return `<div class="the bam cot hien cho" style="gap:11px">
-    <div class="hang" style="gap:7px">
-      <span class="chip">${esc(d.lop||"Lớp 9")}</span>
-      <span class="chip ${lopChuDe(d.chuDe)}">${esc(d.chuDe||"Toán")}</span>
-      ${nhap?`<span class="chip xanh">Đang làm dở</span>`:""}
+  const k=loaiDe(d);
+  const t=tachTenDe(d.ten);
+  return `<div class="the the-de de-${k} bam hien cho">
+    <div class="hang" style="gap:8px;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
+      <span class="loai-de">${esc(t.nhan||TEN_LOAI_NGAN[k]||"Đề")}</span>
+      ${nhap?`<span class="chip xanh">Đang làm dở</span>`
+        :tot!==null?`<span class="chip">Cao nhất ${tot.toFixed(1)}</span>`:""}
     </div>
-    <h3>${esc(d.ten)}</h3>
-    ${d.nguon?`<p class="nguon-de">${esc(d.nguon)}</p>`:""}
-    <p class="mo-chu so">${d.cau.length} câu · ${d.phut} phút${tuluan?` · ${tuluan} câu tự luận`:""}${tot!==null?" · điểm cao nhất "+tot.toFixed(1):""}</p>
-    <div class="hang" style="margin-top:auto">
+    <h3>${esc(t.chinh)}</h3>
+    <div class="so-lieu">
+      <span><b>${d.cau.length}</b> câu</span><span>·</span>
+      <span><b>${d.phut}</b> phút</span>
+      ${tuluan?`<span>·</span><span><b>${tuluan}</b> câu tự luận</span>`:""}
+    </div>
+    ${d.nguon?`<details class="nguon"><summary>Nguồn đề</summary><p>${esc(d.nguon)}</p></details>`:""}
+    <div class="hang day">
       <button class="nut chinh" data-lam="${d.id}">${nhap?"Làm tiếp":"Làm đề"}</button>
-      ${cua.length?`<button class="nut mo" data-xem="${cua[cua.length-1].id}">Xem bài gần nhất</button>`:""}
+      ${cua.length?`<button class="nut mo" data-xem="${cua[cua.length-1].id}">Bài gần nhất</button>`:""}
     </div>
   </div>`;
+}
+
+/* Tên đề viết kiểu "Cuối kì 2 — THCS Ngô Gia Tự": vế trái là loại đề, vế phải là
+   trường. Tách ra để trường làm tiêu đề lớn, loại đề làm nhãn nhỏ phía trên. */
+function tachTenDe(ten){
+  const s=String(ten||"");
+  const i=s.indexOf("—");
+  if(i<0) return {nhan:"", chinh:s};
+  return {nhan:s.slice(0,i).trim(), chinh:s.slice(i+1).trim()};
 }
 
 function manLuyenDe(){
@@ -659,8 +853,11 @@ function manLuyenDe(){
       const nhom=ds.filter(d=>loaiDe(d)===k);
       if(!nhom.length) return "";
       return `<div class="cot" style="gap:14px">
-        <h2 class="nhan-nhom hien cho">${ten}</h2>
-        <div class="luoi">${nhom.map(d=>theDe(d,lan)).join("")}</div>
+        <div class="dau-muc hien cho">
+          <h2>${ten}</h2><span class="vach"></span>
+          <span class="dem">${nhom.length} đề</span>
+        </div>
+        <div class="luoi luoi-de">${nhom.map(d=>theDe(d,lan)).join("")}</div>
       </div>`;
     }).join("")}
   </div></section>`;
@@ -1102,14 +1299,117 @@ function manGiaSu(){
     <div class="tab hien cho">
       <button data-tabgv="lop" class="${t==="lop"?"dang":""}">Lớp của tôi</button>
       <button data-tabgv="yeu" class="${t==="yeu"?"dang":""}">Điểm yếu</button>
+      <button data-tabgv="giaotrinh" class="${t==="giaotrinh"?"dang":""}">Giáo trình</button>
       <button data-tabgv="baigiang" class="${t==="baigiang"?"dang":""}">Bài giảng</button>
       <button data-tabgv="de" class="${t==="de"?"dang":""}">Đề</button>
       <button data-tabgv="soan" class="${t==="soan"?"dang":""}">Soạn đề mới</button>
       <button data-tabgv="caidat" class="${t==="caidat"?"dang":""}">Sao lưu &amp; PIN</button>
     </div>
-    ${t==="lop"?gvLop():t==="yeu"?gvYeu():t==="baigiang"?gvBaiGiang()
+    ${t==="lop"?gvLop():t==="yeu"?gvYeu():t==="giaotrinh"?gvGiaoTrinh()
+      :t==="baigiang"?gvBaiGiang()
       :t==="de"?gvDe():t==="soan"?gvSoan():gvCaiDat()}
   </div></section>`;
+}
+
+/* ---- Giáo trình: danh sách chương và bài, bấm vào là chiếu ---- */
+function giaoTrinh(){ return Array.isArray(window.GIAO_TRINH)? window.GIAO_TRINH : []; }
+/* Một bài cụ thể, tìm theo vị trí chương và vị trí bài. */
+function timBaiGT(ci,bi){
+  const ch=giaoTrinh()[ci]; if(!ch) return null;
+  const b=(ch.bai||[])[bi]; if(!b) return null;
+  return {ch:ch, bai:b, ci:ci, bi:bi};
+}
+function gvGiaoTrinh(){
+  const gt=giaoTrinh();
+  if(!gt.length) return `<div class="the">Chưa có giáo trình.</div>`;
+  const tongBai=gt.reduce((s,c)=>s+(c.bai||[]).length,0);
+  return `<div class="cot" style="gap:22px">
+    <div class="hien cho">
+      <h1>Giáo trình</h1>
+      <p class="mo-chu" style="margin-top:6px">Bám sách Toán 9 Kết nối tri thức với cuộc sống, tập 2.
+        ${gt.length} chương · ${tongBai} bài. Bấm một bài để chiếu lên giảng.</p>
+    </div>
+    ${gt.map((ch,ci)=>`<div class="bang-chuong ch-${esc(ch.mau||"dai")} hien cho">
+      <div class="dau-chuong">
+        <span class="so-chuong">CHƯƠNG ${esc(ch.ch)}</span>
+        <h2>${esc(ch.ten)}</h2>
+      </div>
+      ${(ch.bai||[]).map((b,bi)=>`<button class="the-bai" data-chieu="${ci}|${bi}">
+        <span class="so-bai">${b.so}</span>
+        <span class="noi">
+          <span class="ten-bai">${esc(b.ten)}</span>
+          <span class="dem-slide">${(b.slide||[]).length} slide</span>
+        </span>
+        <span class="mui">›</span>
+      </button>`).join("")}
+    </div>`).join("")}
+  </div>`;
+}
+
+/* ---- Màn trình chiếu: một slide chiếm cả màn hình ---- */
+const TEN_LOAI_SLIDE={
+  yn:"Mở đầu", lt:"Lý thuyết", vd:"Ví dụ mẫu",
+  "lt-tap":"Luyện tại lớp", nho:"Ghi nhớ", loi:"Lỗi hay mắc"
+};
+function manTrinhChieu(){
+  const g=timBaiGT(P.gtCh,P.gtBai);
+  if(!g) return `<section class="man"><div class="wrap">Không mở được bài này.</div></section>`;
+  const ds=g.bai.slide||[];
+  const i=Math.min(Math.max(P.slide||0,0),ds.length-1);
+  const s=ds[i]||{};
+  return `<div class="chieu ch-${esc(g.ch.mau||"dai")}">
+    <div class="chieu-dau">
+      <span class="nhan-ch">Bài ${g.bai.so}</span>
+      <span class="ten-ch">${esc(g.bai.ten)}</span>
+      <span class="day">
+        <span class="chieu-dem">${i+1}/${ds.length}</span>
+        <button class="nut mo nho" id="chieuThoat">Thoát</button>
+      </span>
+    </div>
+    <div class="chieu-than" id="chieuThan">
+      <div class="slide" key="${i}">
+        <span class="loai-slide">${esc(TEN_LOAI_SLIDE[s.loai]||"Nội dung")}</span>
+        <h2>${esc(s.t||"")}</h2>
+        <div class="noi-slide">${s.html||""}</div>
+      </div>
+    </div>
+    <div class="chieu-chan">
+      <button class="nut mo nho" id="chieuTruoc" ${i===0?"disabled":""}>← Trước</button>
+      <span class="cham">${ds.map((_,k)=>
+        `<i class="${k===i?"dang":""}" data-slide="${k}" title="Slide ${k+1}"></i>`).join("")}</span>
+      <span class="phim-tat">← → hoặc cách · Esc để thoát</span>
+      <button class="nut chinh nho" id="chieuSau" ${i===ds.length-1?"disabled":""}>Sau →</button>
+    </div>
+  </div>`;
+}
+/* Phím tắt khi đang chiếu. Gắn một lần duy nhất cho cả trang, nên cờ daGanPhim. */
+let daGanPhim=false;
+function ganPhimChieu(){
+  if(daGanPhim) return;
+  daGanPhim=true;
+  document.addEventListener("keydown",e=>{
+    if(P.man!=="trinhchieu") return;
+    const o=document.activeElement;
+    if(o && /^(INPUT|TEXTAREA|SELECT)$/.test(o.tagName)) return;
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){ e.preventDefault(); doiSlide(1); }
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); doiSlide(-1); }
+    else if(e.key==="Escape"){ e.preventDefault(); P.man="giasu"; P.tabGV="giaotrinh"; ve(); }
+    else if(e.key==="Home"){ e.preventDefault(); P.slide=0; ve(); }
+    else if(e.key==="End"){
+      e.preventDefault();
+      const g=timBaiGT(P.gtCh,P.gtBai);
+      if(g){ P.slide=(g.bai.slide||[]).length-1; ve(); }
+    }
+  });
+}
+
+/* Chuyển slide, không vẽ lại cả trang để bấm cho mượt. */
+function doiSlide(b){
+  const g=timBaiGT(P.gtCh,P.gtBai); if(!g) return;
+  const n=(g.bai.slide||[]).length;
+  const moi=Math.min(Math.max((P.slide||0)+b,0),n-1);
+  if(moi===P.slide) return;
+  P.slide=moi; ve();
 }
 
 /* ---- Điểm yếu ----
@@ -1493,6 +1793,20 @@ function ganSuKien(){
   n.querySelectorAll("[data-lam]").forEach(b=>b.onclick=()=>batDauLam(b.dataset.lam));
   n.querySelectorAll("[data-xem]").forEach(b=>b.onclick=()=>{P.xemLanId=b.dataset.xem;P.man="xemlai";ve();});
   n.querySelectorAll("[data-tabgv]").forEach(b=>b.onclick=()=>{P.tabGV=b.dataset.tabgv;ve();});
+
+  /* ---- trình chiếu giáo trình ---- */
+  n.querySelectorAll("[data-chieu]").forEach(b=>b.onclick=()=>{
+    const [ci,bi]=b.dataset.chieu.split("|").map(Number);
+    P.gtCh=ci; P.gtBai=bi; P.slide=0; P.man="trinhchieu"; ve();
+  });
+  const cThoat=el("chieuThoat");
+  if(cThoat) cThoat.onclick=()=>{ P.man="giasu"; P.tabGV="giaotrinh"; ve(); };
+  ganPhimChieu();
+  const cTruoc=el("chieuTruoc"); if(cTruoc) cTruoc.onclick=()=>doiSlide(-1);
+  const cSau=el("chieuSau");     if(cSau)   cSau.onclick=()=>doiSlide(1);
+  n.querySelectorAll("[data-slide]").forEach(b=>b.onclick=()=>{
+    P.slide=Number(b.dataset.slide); ve();
+  });
   n.querySelectorAll("[data-tabdn]").forEach(b=>b.onclick=()=>{P.tabDN=b.dataset.tabdn;ve();});
   n.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>batDauChuyenDe(b.dataset.cd));
   n.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{P.bgTen=b.dataset.bg;P.man="baigiang";ve();});
