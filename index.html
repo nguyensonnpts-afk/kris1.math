@@ -359,7 +359,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 <main id="noidung"></main>
 
 <footer>
-  <div class="wrap">Dữ liệu lưu ngay trên máy này (localStorage). Muốn chuyển sang máy khác thì vào trang gia sư, mục Sao lưu.</div>
+  <div class="wrap">Điểm và bài làm được đồng bộ giữa các máy. Mất mạng vẫn làm bài bình thường, có mạng lại thì tự gửi đi.</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -538,7 +538,7 @@ function manDangNhap(){
           <span class="mo-chu so">${n? n+" bài":"chưa làm"}</span>
         </button>`;}).join("")}</div>
       <p class="phan-cach"><span>chưa có tên trong danh sách?</span></p>
-      ` : `<p class="goi-y" style="margin-top:0">Chưa có ai trong lớp. Nhập tên để bắt đầu.</p>`}
+      ` : `<p class="goi-y" style="margin:0 0 18px">Chưa có ai trong lớp. Nhập tên để bắt đầu.</p>`}
       <label class="nhan" for="tenMoi">Họ và tên</label>
       <div class="hang" style="gap:8px;flex-wrap:nowrap">
         <input type="text" id="tenMoi" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="off">
