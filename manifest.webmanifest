@@ -1,7 +1,7 @@
 {
-  "name": "Luyện đề Toán",
-  "short_name": "Luyện Toán",
-  "description": "Luyện đề Toán cho lớp gia sư: làm đề có tính giờ, chấm điểm và xem lời giải.",
+  "name": "Thai Son 's class",
+  "short_name": "Thai Son",
+  "description": "Luyện đề Toán: làm đề có tính giờ, chấm điểm và xem lời giải.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

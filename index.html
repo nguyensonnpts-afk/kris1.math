@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luyện đề Toán</title>
+<title>Thai Son 's class</title>
 <meta name="description" content="Web luyện đề Toán: học sinh chọn đề, làm bài có đồng hồ đếm ngược, nộp bài và xem lời giải từng câu. Gia sư xem điểm cả lớp và tự soạn đề mới.">
 <meta name="theme-color" content="#2c5e58">
 <link rel="manifest" href="manifest.webmanifest">
@@ -326,7 +326,6 @@ tbody tr:hover{background:var(--bg2)}
 .dongbo.cho::before{background:var(--accent);animation:nhap 1.2s ease-in-out infinite}
 .dongbo.loi::before{background:var(--bad)}
 @keyframes nhap{50%{opacity:.25}}
-@media (max-width:640px){ .dongbo{font-size:0;gap:0} }
 
 .trong{text-align:center;padding:44px 20px;color:var(--muted)}
 .katex{font-size:1.05em}
@@ -348,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="hieu"><span class="dau" aria-hidden="true"><span>S</span></span><span>Luyện đề Toán</span></div>
+    <div class="hieu"><span class="dau" aria-hidden="true"><span>S</span></span><span>Thai Son 's class</span></div>
     <span id="dbTrangThai" class="dongbo an"></span>
     <span id="aiDangDung" class="mo-chu"></span>
     <button class="nut nho mo" id="nutTheme" title="Đổi nền sáng / tối">Nền tối</button>
@@ -357,10 +356,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 </header>
 
 <main id="noidung"></main>
-
-<footer>
-  <div class="wrap">Điểm và bài làm được đồng bộ giữa các máy. Mất mạng vẫn làm bài bình thường, có mạng lại thì tự gửi đi.</div>
-</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -510,8 +505,7 @@ function manDangNhap(){
   <section class="man man-dangnhap"><div class="wrap"><div class="login">
     <div class="hero hien cho">
       <span class="logo-tron" aria-hidden="true"><span>S</span></span>
-      <h1>Luyện đề Toán</h1>
-      <p class="sub">Luyện đề Toán 8, Toán 9 và ôn thi vào 10</p>
+      <h1>Thai Son 's class</h1>
       <p class="cham-ngon">Cách duy nhất để học toán là làm toán.</p>
       <p class="nguoi-noi">— Paul Halmos</p>
     </div>
@@ -1107,11 +1101,14 @@ window.SYNC_APP = {
     if(P.man==="xemlai" && !(S.lanlam||[]).some(l=>l.id===P.xemLanId)) P.man = P.vai==="gv"?"giasu":"ketqua";
     ve();
   },
+  /* Thanh trên để trống khi mọi thứ bình thường. Chỉ lên tiếng lúc trục trặc:
+     mất mạng, hoặc gửi không được. */
   trangThai(chu,loai){
     const o=el("dbTrangThai"); if(!o) return;
-    o.textContent=chu;
-    o.className="dongbo "+(loai||"");
-    o.title="Đồng bộ qua Firebase: "+chu;
+    const hien = loai==="loi";
+    o.textContent = hien? chu : "";
+    o.className = "dongbo "+(hien? "loi" : "an");
+    o.title = "Đồng bộ qua Firebase: "+chu;
   }
 };
 

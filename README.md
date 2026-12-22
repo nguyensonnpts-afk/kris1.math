@@ -1,4 +1,4 @@
-# Luyện đề Toán
+# Thai Son 's class
 
 Web luyện đề Toán cho lớp gia sư. Một trang HTML tĩnh, không framework, không bước build,
 chạy miễn phí trên GitHub Pages. Dữ liệu lưu ngay trên máy người dùng bằng `localStorage`.
