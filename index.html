@@ -7,10 +7,10 @@
 <meta name="description" content="Web luyện đề Toán: học sinh chọn đề, làm bài có đồng hồ đếm ngược, nộp bài và xem lời giải từng câu. Gia sư xem điểm cả lớp và tự soạn đề mới.">
 <meta name="theme-color" content="#2c5e58">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c5e58'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c5e58'/%3E%3Ctext x='16' y='23.5' font-size='21' font-family='Georgia,serif' font-style='italic' fill='%23fbf8f2' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 /* Bảng màu và nhịp chuyển lấy nguyên từ web Lớp Tiếng Anh.
@@ -32,6 +32,7 @@
   --c-khac:#76508f;  --c-khac-soft:#ebe2ee;
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --serif:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --chu-long:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --r:16px; --r-sm:11px;
   --ease:cubic-bezier(.2,.75,.25,1);
   --shadow:0 1px 2px rgba(60,48,28,.05);
@@ -109,10 +110,14 @@ header.top{
 header.top.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -18px rgba(0,0,0,.25)}
 header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .hieu{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:10px}
+/* Chữ lồng S: serif nghiêng trong vòng tròn mảnh. Dịch 1px để cân mắt vì nét nghiêng. */
 .hieu .dau{
-  display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
-  border:1px solid var(--ink);color:var(--ink);font-size:16px;font-weight:400;
+  display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--ink);color:var(--ink);
+  font-family:var(--chu-long);font-style:italic;font-weight:600;font-size:20px;
+  line-height:1;text-indent:.02em;transition:border-color .3s,color .3s;
 }
+.hieu .dau > span{display:block;transform:translateY(-.06em)}
 
 /* ---- nút ---- */
 .nut{
@@ -200,9 +205,13 @@ section.man{padding:28px 0 60px}
 @keyframes drift{to{transform:translate(3%,-2%) rotate(4deg) scale(1.05)}}
 .man-dangnhap .the{background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .logo-tron{
-  display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;
-  border:1px solid var(--ink);color:var(--ink);font-size:28px;margin-bottom:18px;
+  display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;
+  border:1px solid var(--ink);color:var(--ink);margin-bottom:20px;
+  font-family:var(--chu-long);font-style:italic;font-weight:500;font-size:44px;
+  line-height:1;text-indent:.03em;
+  box-shadow:inset 0 0 0 7px color-mix(in srgb,var(--ink) 5%,transparent);
 }
+.logo-tron > span{display:block;transform:translateY(-.05em)}
 
 /* ---- ô số câu ---- */
 .banso{display:flex;flex-wrap:wrap;gap:7px}
@@ -292,7 +301,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="hieu"><span class="dau">∑</span><span>Luyện đề Toán</span></div>
+    <div class="hieu"><span class="dau" aria-hidden="true"><span>S</span></span><span>Luyện đề Toán</span></div>
     <span id="aiDangDung" class="mo-chu"></span>
     <button class="nut nho mo" id="nutTheme" title="Đổi nền sáng / tối">Nền tối</button>
     <button class="nut nho mo an" id="nutThoat">Thoát</button>
@@ -442,7 +451,7 @@ function manDangNhap(){
   return `<div class="login-bg" id="nenLogin"></div>
   <section class="man man-dangnhap"><div class="wrap cot" style="gap:22px">
     <div class="hien cho" style="max-width:40rem;text-align:center;margin:4vh auto 0">
-      <span class="logo-tron">∑</span>
+      <span class="logo-tron" aria-hidden="true"><span>S</span></span>
       <h1>Luyện đề Toán</h1>
       <p class="mo-chu" style="margin-top:8px">Chọn tên để vào làm đề. Bài làm, điểm và lời giải đều lưu lại để buổi sau xem lại.</p>
     </div>
