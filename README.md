@@ -31,6 +31,9 @@ và tôn trọng `prefers-reduced-motion`. Cài được lên màn hình chính 
 | --- | --- |
 | `index.html` | Toàn bộ giao diện, CSS và logic |
 | `data/de.js` | Kho đề, gán vào `window.DE_TOAN` |
+| `assets/sync.js` | Đồng bộ nhiều máy qua Firestore |
+| `assets/firebase-config.js` | Cấu hình Firebase, để trống thì tắt đồng bộ |
+| `firestore.rules` | Luật bảo mật, dán vào Firebase console |
 | `sw.js` | Service worker, cho phép mở web khi mất mạng |
 | `manifest.webmanifest` | Thông tin app để cài lên màn hình chính |
 | `assets/icons/` | Icon app |
@@ -94,10 +97,46 @@ dấu chấm và bỏ đuôi `độ`, `cm`, `m`. Nên vẫn liệt kê sẵn và
 **Sửa xong nhớ tăng số phiên bản cache trong `sw.js`** (`lt-toan-v1` → `lt-toan-v2`),
 nếu không máy học sinh vẫn hiện bản cũ.
 
+## Bật đồng bộ nhiều máy (Firebase)
+
+Chưa bật thì mỗi máy giữ một kho riêng. Bật rồi thì học sinh làm đề ở nhà xong,
+gia sư mở máy nào cũng thấy điểm. Gói miễn phí của Firebase thừa sức cho một lớp.
+
+1. Vào [console.firebase.google.com](https://console.firebase.google.com), **Add project**,
+   đặt tên, tắt Google Analytics cho gọn.
+2. **Build → Firestore Database → Create database**, chọn **Start in production mode**,
+   vùng **asia-southeast1 (Singapore)**.
+3. Sang thẻ **Rules**, dán đè toàn bộ nội dung `firestore.rules` ở thư mục gốc repo này,
+   bấm **Publish**.
+4. Bánh răng **Project settings → General**, cuộn xuống *Your apps*, bấm biểu tượng `</>`
+   (Web), đặt tên bất kỳ, **Register app**.
+5. Chép khối `firebaseConfig` nó hiện ra, dán vào `assets/firebase-config.js`
+   (trong file đã có mẫu sẵn), xoá dòng `window.FB_CONFIG = null;`.
+6. Push lên `main`. Xong — thanh trên sẽ hiện chấm xanh *Đã đồng bộ*.
+
+Cách dữ liệu nằm trên Firestore:
+
+| Tài liệu | Chứa gì |
+| --- | --- |
+| `ktoan/lop` | Đề gia sư tự soạn, và danh sách id đã xoá |
+| `ktoan_hs/{mã hs}` | Một học sinh kèm toàn bộ bài em ấy đã làm |
+
+**Không bao giờ gửi lên:** bài đang làm dở, mã PIN, cài đặt nền sáng/tối. Đó là
+chuyện riêng của từng máy.
+
+**Khi hai máy cùng sửa:** bài đã nộp thì không đổi nữa nên chỉ việc gộp theo id;
+học sinh và đề thì bản có mốc `sua` mới hơn thắng; mục đã xoá được ghi id vào
+"bia mộ" để máy khác xoá theo chứ không sống lại.
+
+**Giới hạn đã tính sẵn:** mỗi tài liệu dưới 900 KB (Firestore chặn ở 1 MB), tối đa
+20 lần ghi mỗi phút cho mỗi tài liệu, gom thay đổi 1,2 giây rồi mới ghi một lần.
+
 ## Giới hạn cần biết
 
 - Chưa có đăng nhập thật. Học sinh vào bằng tên, gia sư bằng PIN. Ai mở được link cũng
   dùng được web, nên đừng lưu thông tin nhạy cảm.
-- Dữ liệu chỉ nằm trên máy đang dùng, không tự đồng bộ giữa các máy. Chuyển bằng mục
+- **Nếu bật Firestore thì điều trên nặng hơn:** ai biết link cũng đọc và ghi được điểm
+  của cả lớp. Muốn chặt hơn phải thêm Firebase Authentication.
+- Chưa bật Firestore thì dữ liệu chỉ nằm trên máy đang dùng. Chuyển bằng mục
   *Sao lưu* trong trang gia sư.
-- Xoá dữ liệu duyệt web của trình duyệt sẽ xoá luôn điểm đã lưu. Nên sao lưu định kỳ.
+- Xoá dữ liệu duyệt web của trình duyệt sẽ xoá luôn điểm đã lưu trên máy đó.

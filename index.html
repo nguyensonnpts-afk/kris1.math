@@ -281,6 +281,15 @@ tbody tr:hover{background:var(--bg2)}
 .tab button:hover{color:var(--ink)}
 .tab button.dang{color:var(--brand);border-bottom-color:var(--brand)}
 
+/* trạng thái đồng bộ trên thanh trên */
+.dongbo{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
+.dongbo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);transition:background .3s}
+.dongbo.ok::before{background:var(--ok)}
+.dongbo.cho::before{background:var(--accent);animation:nhap 1.2s ease-in-out infinite}
+.dongbo.loi::before{background:var(--bad)}
+@keyframes nhap{50%{opacity:.25}}
+@media (max-width:640px){ .dongbo{font-size:0;gap:0} }
+
 .trong{text-align:center;padding:44px 20px;color:var(--muted)}
 .katex{font-size:1.05em}
 .an{display:none!important}
@@ -302,6 +311,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 <header class="top">
   <div class="wrap">
     <div class="hieu"><span class="dau" aria-hidden="true"><span>S</span></span><span>Luyện đề Toán</span></div>
+    <span id="dbTrangThai" class="dongbo an"></span>
     <span id="aiDangDung" class="mo-chu"></span>
     <button class="nut nho mo" id="nutTheme" title="Đổi nền sáng / tối">Nền tối</button>
     <button class="nut nho mo an" id="nutThoat">Thoát</button>
@@ -324,7 +334,8 @@ const DE_MAC_DINH = Array.isArray(window.DE_TOAN) ? window.DE_TOAN : [];
 
 /* ============ Lưu trữ ============ */
 const KHOA="lt_toan_v1";
-const MAC_DINH=()=>({decks:[],hocsinh:[],lanlam:[],nhap:{},pin:"1234",theme:null});
+/* bia: id đã xoá, để máy khác xoá theo chứ không đồng bộ ngược trở lại */
+const MAC_DINH=()=>({decks:[],hocsinh:[],lanlam:[],nhap:{},bia:{hocsinh:[],decks:[]},pin:"1234",theme:null});
 let S=MAC_DINH();
 
 function doc(){
@@ -333,8 +344,15 @@ function doc(){
     if(t){const d=JSON.parse(t); S=Object.assign(MAC_DINH(),d);}
   }catch(e){ S=MAC_DINH(); }
 }
-function luu(){
+/* tuDongBo = true: thay đổi vừa nhận từ máy khác, lưu lại nhưng đừng gửi ngược lên */
+function luu(tuDongBo){
   try{ localStorage.setItem(KHOA,JSON.stringify(S)); }catch(e){}
+  if(!tuDongBo && window.SYNC) window.SYNC.day();
+}
+function ghiBia(loai,id){
+  S.bia=S.bia||{};
+  S.bia[loai]=S.bia[loai]||[];
+  if(S.bia[loai].indexOf(id)<0) S.bia[loai].push(id);
 }
 function deTatCa(){ return DE_MAC_DINH.concat(S.decks||[]); }
 function timDe(id){ return deTatCa().find(d=>d.id===id); }
@@ -874,7 +892,7 @@ function ganSuKien(){
   if(them) them.onclick=()=>{
     const o=el("tenMoi"), ten=o.value.trim();
     if(!ten){ o.focus(); return; }
-    const hs={id:"h"+Date.now().toString(36),ten:ten,at:Date.now()};
+    const hs={id:"h"+Date.now().toString(36),ten:ten,at:Date.now(),sua:Date.now()};
     S.hocsinh=S.hocsinh||[]; S.hocsinh.push(hs); luu(); vaoHS(hs.id);
   };
   const oTen=el("tenMoi"); if(oTen) oTen.onkeydown=e=>{ if(e.key==="Enter") them.click(); };
@@ -921,14 +939,18 @@ function ganSuKien(){
   });
   n.querySelectorAll("[data-xoade]").forEach(b=>b.onclick=()=>{
     if(b.dataset.chac!=="1"){ b.dataset.chac="1"; b.textContent="Bấm lần nữa để xoá"; return; }
-    S.decks=(S.decks||[]).filter(d=>d.id!==b.dataset.xoade); luu(); ve();
+    const id=b.dataset.xoade;
+    S.decks=(S.decks||[]).filter(d=>d.id!==id);
+    ghiBia("decks",id); luu(); ve();
+    if(window.SYNC) window.SYNC.xoaDe(id);
   });
   n.querySelectorAll("[data-xoahs]").forEach(b=>b.onclick=()=>{
     if(b.dataset.chac!=="1"){ b.dataset.chac="1"; b.textContent="Chắc chưa?"; return; }
     const id=b.dataset.xoahs;
     S.hocsinh=(S.hocsinh||[]).filter(h=>h.id!==id);
     S.lanlam=(S.lanlam||[]).filter(l=>l.hsId!==id);
-    luu(); ve();
+    ghiBia("hocsinh",id); luu(); ve();
+    if(window.SYNC) window.SYNC.xoaHocSinh(id);
   });
 
   /* soạn đề */
@@ -954,7 +976,7 @@ function ganSuKien(){
       if(f.kq.loi.length){ el("sdBao").innerHTML='<span style="color:var(--bad)">'+f.kq.loi.map(esc).join("<br>")+"</span>"; return; }
       if(!f.kq.cau.length){ el("sdBao").innerHTML='<span style="color:var(--bad)">Đề chưa có câu nào.</span>'; return; }
       S.decks=S.decks||[];
-      S.decks.push({id:"gv"+Date.now().toString(36),ten:f.ten,lop:f.lop,chuDe:f.chuDe,phut:f.phut,cau:f.kq.cau});
+      S.decks.push({id:"gv"+Date.now().toString(36),ten:f.ten,lop:f.lop,chuDe:f.chuDe,phut:f.phut,cau:f.kq.cau,sua:Date.now()});
       luu(); P.tabGV="de"; ve();
     };
   }
@@ -1027,6 +1049,30 @@ function docPhien(){
   }catch(e){}
 }
 
+/* ============ Cầu nối sang assets/sync.js ============ */
+window.SYNC_APP = {
+  doc(){ return S; },
+  ghi(moi){
+    S = moi;
+    luu(true);                       // lưu nhưng không gửi ngược lên
+    if(P.man==="lambai") return;     // đang làm bài thì tuyệt đối không vẽ lại
+    const o=document.activeElement;  // đang gõ dở thì cũng để yên
+    if(o && /^(INPUT|TEXTAREA|SELECT)$/.test(o.tagName) && o.value) return;
+    if(P.vai==="hs" && P.hsId && !timHS(P.hsId)){
+      // học sinh này vừa bị xoá ở máy khác
+      P={man:"dangnhap",vai:null,hsId:null,deId:null,traloi:{},conLai:0,idx:0,xemLanId:null,tabGV:"lop"};
+    }
+    if(P.man==="xemlai" && !(S.lanlam||[]).some(l=>l.id===P.xemLanId)) P.man = P.vai==="gv"?"giasu":"ketqua";
+    ve();
+  },
+  trangThai(chu,loai){
+    const o=el("dbTrangThai"); if(!o) return;
+    o.textContent=chu;
+    o.className="dongbo "+(loai||"");
+    o.title="Đồng bộ qua Firebase: "+chu;
+  }
+};
+
 /* Thanh trên hiện viền khi trang đã cuộn xuống. */
 addEventListener("scroll",()=>{
   document.querySelector("header.top").classList.toggle("scrolled",scrollY>4);
@@ -1041,5 +1087,9 @@ if("serviceWorker" in navigator){
   addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
+
+<!-- Đồng bộ nhiều máy. Phải nạp sau phần trên, vì sync.js cần window.SYNC_APP. -->
+<script src="assets/firebase-config.js"></script>
+<script src="assets/sync.js"></script>
 </body>
 </html>

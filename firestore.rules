@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Dán toàn bộ file này vào Firebase console:
+// Build > Firestore Database > thẻ Rules > dán đè > Publish.
+//
+// ĐỌC KỸ: web chưa có đăng nhập thật, nên luật này cho phép bất kỳ ai
+// biết link cũng đọc và ghi được dữ liệu lớp. Đổi lại là học sinh vào học
+// không cần tài khoản. Vì vậy đừng lưu gì nhạy cảm (số điện thoại, địa chỉ,
+// học phí) vào web. Muốn chặt hơn thì phải thêm Firebase Authentication.
+//
+// Luật dưới đây vẫn chặn được ba thứ:
+//   - ghi vào bất kỳ collection nào khác hai cái của web này;
+//   - tài liệu có quá nhiều trường (dấu hiệu dữ liệu rác);
+//   - thiếu trường bắt buộc, tức là không phải do web này ghi.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Đề gia sư tự soạn và danh sách id đã xoá.
+    match /ktoan/lop {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasAll(['decks', 'bia', 'sua'])
+                   && request.resource.data.keys().size() <= 8;
+    }
+
+    // Mỗi học sinh một tài liệu, kèm toàn bộ bài đã làm.
+    match /ktoan_hs/{hocSinh} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if request.resource.data.keys().hasAll(['id', 'ten', 'lanlam'])
+                            && request.resource.data.id == hocSinh
+                            && request.resource.data.ten is string
+                            && request.resource.data.ten.size() <= 80
+                            && request.resource.data.keys().size() <= 8;
+    }
+
+    // Mọi thứ còn lại: cấm.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

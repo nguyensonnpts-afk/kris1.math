@@ -1,12 +1,24 @@
 /* Service worker: cho phép mở web khi mất mạng.
    QUAN TRỌNG: mỗi lần sửa data/de.js hoặc index.html phải tăng số ở CACHE
-   (lt-toan-v1 -> lt-toan-v2 ...), nếu không học sinh vẫn thấy bản cũ. */
-const CACHE = "lt-toan-v1";
+   (lt-toan-v2 -> lt-toan-v3 ...), nếu không học sinh vẫn thấy bản cũ. */
+const CACHE = "lt-toan-v2";
 const COT_LOI = [
   "./",
   "./index.html",
   "./data/de.js",
+  "./assets/firebase-config.js",
+  "./assets/sync.js",
   "./manifest.webmanifest"
+];
+
+/* Chỉ cache mấy nơi này. Mọi địa chỉ khác để trình duyệt tự lo —
+   quan trọng nhất là firestore.googleapis.com: đó là kênh đồng bộ,
+   đụng vào là hỏng. */
+const NGOAI = [
+  "https://fonts.googleapis.com/",
+  "https://fonts.gstatic.com/",
+  "https://cdnjs.cloudflare.com/",
+  "https://www.gstatic.com/firebasejs/"
 ];
 
 self.addEventListener("install", e => {
@@ -25,9 +37,14 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
 
-  // Trang và dữ liệu đề: lấy từ mạng trước để luôn thấy bản mới, hỏng thì dùng cache.
-  const laTrang = req.mode === "navigate" || /\.(html|js)(\?|$)/.test(new URL(req.url).pathname);
-  if (laTrang && new URL(req.url).origin === location.origin) {
+  const url = new URL(req.url);
+  const cungNha = url.origin === location.origin;
+
+  if (!cungNha && !NGOAI.some(p => req.url.startsWith(p))) return;
+
+  // Trang và script của mình: lấy từ mạng trước để luôn thấy bản mới,
+  // hỏng mạng thì dùng bản đã lưu.
+  if (cungNha) {
     e.respondWith(
       fetch(req)
         .then(res => {
@@ -40,7 +57,7 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // Font và KaTeX: lấy từ cache trước, nền tự làm mới.
+  // Font, KaTeX, SDK Firebase: lấy từ cache trước, nền tự làm mới.
   e.respondWith(
     caches.match(req).then(da => {
       const mang = fetch(req)
