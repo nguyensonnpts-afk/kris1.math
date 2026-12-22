@@ -5,7 +5,7 @@
    trường "nguon"; đáp án và lời giải bám theo hướng dẫn chấm đi kèm đề gốc.
 
    Mỗi đề: { id, ten, nguon, lop, chuDe, loai, phut, cau: [...] }
-     loai = "giuaki2" | "cuoiki2" | "vao10"
+     loai = "khaosat" | "giuaki2" | "cuoiki2" | "vao10"
    Câu hỏi:
      { loai:"tn",     cd, bai, de, opts:[...], dap:<số thứ tự từ 0>, giai }
      { loai:"dien",   cd, bai, de, dap:[ "cách viết 1", ... ], giai }
@@ -86,6 +86,103 @@ window.DE_TOAN = [
      de:"Một nhà sách bán một loại bút máy cao cấp với giá niêm yết ban đầu là $120\\,000$ đồng/chiếc. Với mức giá này, trung bình mỗi ngày nhà sách bán được $30$ chiếc bút. Nhằm tăng lượng tiêu thụ, nhà sách khuyến mại: cứ mỗi lần giảm giá bán $5\\,000$ đồng/chiếc thì số lượng bút bán ra trong một ngày tăng thêm $5$ chiếc. Hỏi nhà sách cần thực hiện bao nhiêu lần giảm giá $5\\,000$ đồng (số lần giảm là số nguyên dương) để tổng doanh thu trong một ngày đạt giá trị lớn nhất?",
      dap:["9"],
      giai:"Gọi số lần giảm giá là $x$ (lần), điều kiện $x\\in\\mathbb{N}^*$.<br>Giá bán mỗi chiếc sau $x$ lần giảm là $120000-5000x$ (đồng), số bút bán ra trong ngày là $30+5x$ (chiếc).<br>Tổng doanh thu trong một ngày:<br>$A=(120000-5000x)(30+5x)=25000(24-x)(6+x)=25000\\left[225-(x-9)^2\\right]$.<br>Vì $(x-9)^2\\ge0$ với mọi $x$ nên $A\\le 25000\\cdot225=5\\,625\\,000$. Dấu bằng xảy ra khi $x-9=0$, tức $x=9$ (thoả mãn).<br>Vậy cần giảm giá $9$ lần, doanh thu lớn nhất trong ngày là $5\\,625\\,000$ đồng (khi đó mỗi chiếc bút bán $75\\,000$ đồng)."}
+  ]
+},
+
+/* ============================================================
+   KHẢO SÁT CHẤT LƯỢNG — năm học 2026 – 2027, đúng năm học em đang học
+   ============================================================ */
+{
+  id:"ks12-trungvuong",
+  ten:"Khảo sát tháng 12 — THCS Trưng Vương",
+  nguon:"Trường THCS Trưng Vương, Hà Nội — đề khảo sát chất lượng tháng 12, năm học 2026 – 2027, thi ngày 03/12/2026 (đề chính thức, kèm biểu điểm của trường)",
+  lop:"Lớp 9", chuDe:"Tổng hợp", loai:"khaosat", phut:90,
+  cau:[
+    {loai:"dien", bai:"Bài I", cd:"Phương trình và hệ phương trình",
+     de:"Tìm $x$, biết $11-2\\sqrt{x^2-6x+9}=7$.",
+     dap:["1;5","5;1","1; 5","5; 1","x=1;x=5","x=5;x=1","x∈{1;5}","{1;5}"],
+     giai:"Vì $x^2-6x+9=(x-3)^2$ nên $\\sqrt{x^2-6x+9}=|x-3|$.<br>Phương trình thành $11-2|x-3|=7$, suy ra $|x-3|=2$.<br>Trường hợp $x-3=2$ cho $x=5$. Trường hợp $x-3=-2$ cho $x=1$.<br>Vậy $x=1$ hoặc $x=5$.<br><br><em>Theo biểu điểm của trường: biến đổi được $|x-3|=2$ cho 0,25 điểm, mỗi trường hợp giải đúng cho 0,25 điểm.</em>"},
+
+    {loai:"dien", bai:"Bài I", cd:"Phương trình và hệ phương trình",
+     de:"Tìm $x$, biết $\\sqrt{2x+1}=x-1$.",
+     dap:["4","x=4"],
+     giai:"Điều kiện $2x+1\\ge0$ và $x-1\\ge0$, tức $x\\ge1$.<br>Bình phương hai vế: $2x+1=(x-1)^2$.<br>Phá ngoặc, chuyển vế, phân tích: $x^2-4x=0$, hay $x(x-4)=0$, nên $x=0$ hoặc $x=4$.<br>Thử lại: $x=0$ không thoả mãn (vế phải âm), $x=4$ thoả mãn vì $\\sqrt{9}=3=4-1$.<br>Vậy $x=4$."},
+
+    {loai:"dien", bai:"Bài II", cd:"Rút gọn biểu thức",
+     de:"Cho biểu thức $A=\\dfrac{\\sqrt{x}-2}{\\sqrt{x}+1}$ với $x\\ge0,\\ x\\ne4$. Tính giá trị của biểu thức $A$ khi $x=9$.",
+     dap:["1/4","0,25","0.25"],
+     giai:"Thay $x=9$ (thoả mãn điều kiện) vào $A$, ta có $\\sqrt{9}=3$ nên<br>$A=\\dfrac{3-2}{3+1}=\\dfrac14=0{,}25$."},
+
+    {loai:"dien", bai:"Bài III", cd:"Giải bài toán bằng lập phương trình, hệ phương trình",
+     de:"Một hội trường đa năng có số lượng ghế ngồi cố định được chia thành các dãy ghế với số ghế mỗi dãy như nhau. Từ cách bố trí ghế mặc định ban đầu, ban quản lý xây dựng thêm hai phương án sắp xếp khác mà không làm thay đổi tổng số lượng ghế:<br>+ Phương án 1: nếu giảm $5$ dãy ghế thì mỗi dãy tăng $12$ ghế.<br>+ Phương án 2: nếu tăng thêm $5$ dãy ghế thì mỗi dãy phải giảm $4$ ghế.<br>Hỏi hội trường có tổng cộng bao nhiêu ghế?",
+     dap:["120"],
+     giai:"Gọi số dãy ghế và số ghế mỗi dãy ban đầu lần lượt là $x$ (dãy) và $y$ (ghế), điều kiện $x,y\\in\\mathbb{N}^*$.<br>Giảm $5$ dãy, mỗi dãy tăng $12$ ghế mà tổng số ghế không đổi nên $(x-5)(y+12)=xy$.<br>Tăng $5$ dãy, mỗi dãy giảm $4$ ghế mà tổng số ghế không đổi nên $(x+5)(y-4)=xy$.<br>Khai triển hai phương trình ta được hệ $\\begin{cases}12x-5y=60\\\\ -4x+5y=20\\end{cases}$<br>Cộng vế với vế: $8x=80$, suy ra $x=10$, thay lại được $y=12$ (đều thoả mãn).<br>Vậy hội trường có $10\\cdot12=120$ ghế."},
+
+    {loai:"dien", bai:"Bài IV", cd:"Diện tích hình tròn, hình quạt",
+     de:"Một họa tiết trang trí có dạng hình tròn tâm $O$ bán kính $4$ dm, được chia thành tám hình quạt bằng nhau tô màu trắng và màu đen xen kẽ; số đo góc ở tâm của mỗi hình quạt bằng $45^\\circ$. Lấy $\\pi\\approx3{,}14$. Tính độ dài cung $MN$ của một hình quạt (đơn vị dm).",
+     dap:["3,14","3.14"],
+     giai:"Độ dài cung ứng với góc ở tâm $n^\\circ$ của đường tròn bán kính $R$ là $l=\\dfrac{n\\pi R}{180}$.<br>$l_{MN}=\\dfrac{45\\cdot3{,}14\\cdot4}{180}=\\dfrac{565{,}2}{180}=3{,}14$ (dm).<br><br><em>Lưu ý chấm của trường: học sinh không dùng dấu xấp xỉ bị trừ 0,25 điểm.</em>"},
+
+    {loai:"dien", bai:"Bài IV", cd:"Diện tích hình tròn, hình quạt",
+     de:"Vẫn họa tiết hình tròn tâm $O$ bán kính $4$ dm gồm tám hình quạt bằng nhau tô trắng – đen xen kẽ ở trên. Người ta cắt bỏ phần bên trong họa tiết theo một hình tròn đồng tâm $O$ bán kính $OA=2{,}5$ dm. Hỏi diện tích phần màu đen còn lại là bao nhiêu đề-xi-mét vuông (lấy $\\pi\\approx3{,}14$, làm tròn đến hàng phần trăm)?",
+     dap:["15,31","15.31"],
+     giai:"Phần còn lại của họa tiết là hình vành khăn giới hạn bởi hai đường tròn đồng tâm bán kính $4$ dm và $2{,}5$ dm.<br>Diện tích hình vành khăn: $S_V=\\pi\\left(R^2-OA^2\\right)=\\pi\\left(16-6{,}25\\right)=9{,}75\\pi$ (dm²).<br>Vì tám hình quạt bằng nhau tô trắng – đen xen kẽ nên phần màu đen chiếm đúng một nửa:<br>$S=9{,}75\\pi:2=4{,}875\\cdot3{,}14=15{,}3075\\approx15{,}31$ (dm²)."},
+
+    {loai:"tuluan", bai:"Bài IV", cd:"Đường tròn và tam giác đồng dạng",
+     de:"Cho tam giác $ABC$ nhọn ($AB<AC$), hai đường cao $BE$ và $CF$ cắt nhau tại $H$. Gọi $I$ là trung điểm của $AH$.<br>a) Chứng minh bốn điểm $A$, $E$, $H$, $F$ cùng thuộc đường tròn tâm $I$.<br>b) Chứng minh $BF\\cdot BA=BH\\cdot BE$ và $IE$ là tiếp tuyến của đường tròn tâm $O$ đường kính $BC$.<br>c) Đường thẳng qua $I$ và vuông góc với $OH$ cắt $EF$ tại điểm $M$. Chứng minh $MH$ song song với $BC$.",
+     giai:"<strong>a)</strong> Vì $CF\\perp AB$ nên tam giác $AFH$ vuông tại $F$; vì $BE\\perp AC$ nên tam giác $AEH$ vuông tại $E$.<br>Trong tam giác vuông, trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền, mà $I$ là trung điểm $AH$ nên $IA=IH=IF$ và $IA=IH=IE$.<br>Vậy $A$, $F$, $H$ và $A$, $E$, $H$ đều nằm trên đường tròn tâm $I$ đường kính $AH$, tức bốn điểm $A$, $E$, $H$, $F$ cùng thuộc đường tròn tâm $I$.<br><br><strong>b)</strong> Xét $\\triangle BFH$ và $\\triangle BEA$ có $\\widehat{BFH}=\\widehat{BEA}=90^\\circ$ và góc $\\widehat{B}$ chung, nên $\\triangle BFH\\backsim\\triangle BEA$ (góc – góc).<br>Suy ra $\\dfrac{BF}{BE}=\\dfrac{BH}{BA}$, do đó $BF\\cdot BA=BH\\cdot BE$.<br>Vì $BE$, $CF$ là hai đường cao cắt nhau tại $H$ nên $H$ là trực tâm tam giác $ABC$, suy ra $AH\\perp BC$.<br>Từ đó chỉ ra $\\widehat{BEO}=\\widehat{AEI}$ (hoặc $\\widehat{IEH}=\\widehat{OEC}$), dẫn đến $\\widehat{IEO}=90^\\circ$, tức $IE\\perp OE$.<br>Mà $E$ thuộc đường tròn $(O)$ đường kính $BC$ (vì $\\widehat{BEC}=90^\\circ$), nên $IE$ là tiếp tuyến của $(O)$ tại $E$.<br><br><strong>c)</strong> Theo biểu điểm của trường: gọi $IO$ cắt $EF$ tại $N$ thì $IO\\perp EF$, khi đó $IH^2=IE^2=IN\\cdot IO=IK\\cdot IM$ (với $K$ là giao của đường thẳng qua $I$ vuông góc $OH$ với $OH$).<br>Từ đó $\\triangle IHK\\backsim\\triangle IMH$ (cạnh – góc – cạnh), suy ra $MH\\perp AH$. Mà $AH\\perp BC$ nên $MH\\parallel BC$.<br><br><em>Phần c) biểu điểm của trường chỉ ghi vắn tắt như trên (0,5 điểm), không trình bày đầy đủ.</em>"},
+
+    {loai:"dien", bai:"Bài V", cd:"Bài toán tối ưu",
+     de:"Bác An dùng $60$ mét lưới thép để rào một khu chuồng gà hình chữ nhật có chiều rộng là $x$ (m) và chiều dài là $y$ (m). Bác dùng số lưới này để rào xung quanh chuồng và dựng hai vách ngăn song song với chiều rộng để chia chuồng thành ba ngăn bằng nhau. Để đảm bảo điều kiện chăn nuôi, bác An thiết kế sao cho bề ngang của mỗi ngăn (tính theo chiều dài $y$ của chuồng) phải đạt ít nhất $6$ mét. Hỏi bác An rào được khu chuồng gà với tổng diện tích lớn nhất là bao nhiêu mét vuông?",
+     dap:["108"],
+     giai:"Lưới dùng để rào xung quanh và dựng hai vách ngăn song song với chiều rộng, nên tổng chiều dài lưới là $2x+2y+2x=4x+2y=60$, suy ra $2x+y=30$, tức $x=\\dfrac{30-y}{2}$.<br>Mỗi ngăn có bề ngang $\\dfrac{y}{3}\\ge6$ nên $y\\ge18$.<br>Diện tích chuồng: $S=xy=\\dfrac{30-y}{2}\\cdot y=\\dfrac{1}{2}\\left(30y-y^2\\right)$.<br>Ta có $\\dfrac12\\left(30y-y^2\\right)=108-\\dfrac12(y-18)(y-12)$. Với $y\\ge18$ thì $(y-18)(y-12)\\ge0$, nên $S\\le108$.<br>Dấu bằng xảy ra khi $y=18$, khi đó $x=6$ (thoả mãn).<br>Vậy tổng diện tích lớn nhất là $108$ mét vuông."}
+  ]
+},
+
+{
+  id:"ks11-giangvo",
+  ten:"Khảo sát tháng 11 — THCS Giảng Võ",
+  nguon:"Trường THCS Giảng Võ, phường Giảng Võ, Hà Nội — đề khảo sát chất lượng tháng 11, năm học 2026 – 2027, thi ngày 28/11/2026 (đề chính thức; bản trên thcs.toanmath.com được gõ lại từ ảnh chụp, lời giải kèm theo do AI soạn nên lời giải dưới đây đã được kiểm tra và viết lại)",
+  lop:"Lớp 9", chuDe:"Tổng hợp", loai:"khaosat", phut:90,
+  cau:[
+    {loai:"tn", bai:"Bài I", cd:"Rút gọn biểu thức",
+     de:"Rút gọn biểu thức $A=\\sqrt{12}+2\\sqrt{27}-3\\sqrt{48}$.",
+     opts:["$-4\\sqrt3$","$4\\sqrt3$","$-2\\sqrt3$","$8\\sqrt3$"], dap:0,
+     giai:"Đưa các căn về cùng $\\sqrt3$:<br>$\\sqrt{12}=2\\sqrt3$; $\\sqrt{27}=3\\sqrt3$; $\\sqrt{48}=4\\sqrt3$.<br>Do đó $A=2\\sqrt3+2\\cdot3\\sqrt3-3\\cdot4\\sqrt3=2\\sqrt3+6\\sqrt3-12\\sqrt3=-4\\sqrt3$."},
+
+    {loai:"dien", bai:"Bài II", cd:"Rút gọn biểu thức",
+     de:"Cho biểu thức $A=\\dfrac{6}{\\sqrt{x}+3}$ với $x\\ge0,\\ x\\ne9$. Tính giá trị biểu thức $A$ tại $x=25$.",
+     dap:["3/4","0,75","0.75"],
+     giai:"Thay $x=25$ (thoả mãn điều kiện), ta có $\\sqrt{25}=5$ nên<br>$A=\\dfrac{6}{5+3}=\\dfrac68=\\dfrac34=0{,}75$."},
+
+    {loai:"tn", bai:"Bài II", cd:"Rút gọn biểu thức",
+     de:"Cho $A=\\dfrac{6}{\\sqrt{x}+3}$ và $B=\\dfrac{\\sqrt{x}-3}{\\sqrt{x}+3}$ với $x\\ge0,\\ x\\ne9$. Đặt $M=\\dfrac{A}{B}$. Tìm tất cả giá trị của $x$ để $M\\ge-2$.",
+     opts:["$x=0$ hoặc $x>9$","$x>9$","$0\\le x<9$","$x=0$ hoặc $x\\ge9$"], dap:0,
+     giai:"$M=\\dfrac{A}{B}=\\dfrac{6}{\\sqrt{x}+3}\\cdot\\dfrac{\\sqrt{x}+3}{\\sqrt{x}-3}=\\dfrac{6}{\\sqrt{x}-3}$.<br>$M\\ge-2$ khi $\\dfrac{6}{\\sqrt{x}-3}+2\\ge0$, tức $\\dfrac{6+2(\\sqrt{x}-3)}{\\sqrt{x}-3}\\ge0$, hay $\\dfrac{2\\sqrt{x}}{\\sqrt{x}-3}\\ge0$.<br>Trường hợp $x=0$: tử bằng $0$ nên biểu thức bằng $0$, thoả mãn.<br>Trường hợp $x>0$: tử $2\\sqrt{x}>0$ nên cần $\\sqrt{x}-3>0$, tức $\\sqrt{x}>3$, suy ra $x>9$.<br>Vậy $x=0$ hoặc $x>9$."},
+
+    {loai:"dien", bai:"Bài III", cd:"Giải bài toán bằng lập phương trình, hệ phương trình",
+     de:"Một chương trình biểu diễn ca nhạc bán được tổng cộng $1500$ vé, gồm hai loại: vé loại I giá $250$ nghìn đồng một vé và vé loại II giá $150$ nghìn đồng một vé. Biết tổng doanh thu từ bán vé là $285$ triệu đồng (giả sử mọi vé đều bán đúng giá niêm yết, không có vé tặng hay vé giảm giá). Hỏi ban tổ chức đã bán được bao nhiêu vé loại I?",
+     dap:["600"],
+     giai:"Gọi số vé loại I và loại II đã bán lần lượt là $x$ và $y$ (vé), điều kiện $x,y\\in\\mathbb{N}^*$.<br>Tổng số vé: $x+y=1500$.<br>Đổi $285$ triệu đồng $=285\\,000$ nghìn đồng, tổng doanh thu cho $250x+150y=285000$, rút gọn thành $5x+3y=5700$.<br>Từ phương trình đầu, $y=1500-x$; thay vào: $5x+3(1500-x)=5700$, suy ra $2x=1200$, nên $x=600$ và $y=900$ (đều thoả mãn).<br>Vậy bán được $600$ vé loại I (và $900$ vé loại II).<br>Thử lại: $600\\cdot250+900\\cdot150=150000+135000=285000$ nghìn đồng $=285$ triệu đồng."},
+
+    {loai:"tn", bai:"Bài IV", cd:"Diện tích hình tròn, hình quạt",
+     de:"Một chiếc bàn ăn tròn có mặt bàn đường kính $90$ cm. Người ta trải lên bàn một tấm khăn vải hình tròn đường kính $120$ cm sao cho khăn rủ xuống đều xung quanh mép bàn. Tính bán kính của tấm khăn và bán kính của mặt bàn.",
+     opts:["Khăn $60$ cm; mặt bàn $45$ cm","Khăn $120$ cm; mặt bàn $90$ cm","Khăn $45$ cm; mặt bàn $60$ cm","Khăn $30$ cm; mặt bàn $22{,}5$ cm"], dap:0,
+     giai:"Bán kính bằng một nửa đường kính.<br>Bán kính tấm khăn: $R=\\dfrac{120}{2}=60$ (cm).<br>Bán kính mặt bàn: $r=\\dfrac{90}{2}=45$ (cm)."},
+
+    {loai:"dien", bai:"Bài IV", cd:"Diện tích hình tròn, hình quạt",
+     de:"Vẫn chiếc bàn tròn đường kính $90$ cm phủ khăn tròn đường kính $120$ cm rủ đều xung quanh ở trên. Hỏi diện tích phần khăn nằm ngoài mặt bàn (phần rủ xuống) là bao nhiêu mét vuông? (bỏ qua các nếp gấp và đường may; lấy $\\pi\\approx3{,}14$; kết quả làm tròn đến hàng phần trăm)",
+     dap:["0,49","0.49"],
+     giai:"Đổi về mét: $R=60$ cm $=0{,}6$ m; $r=45$ cm $=0{,}45$ m.<br>Vì khăn rủ xuống đều xung quanh mép bàn nên khi trải phẳng, phần khăn nằm ngoài mặt bàn là hình vành khăn giới hạn bởi hai đường tròn đồng tâm bán kính $R$ và $r$.<br>$S=\\pi\\left(R^2-r^2\\right)\\approx3{,}14\\left(0{,}6^2-0{,}45^2\\right)=3{,}14\\cdot0{,}1575=0{,}49455\\approx0{,}49$ (m²)."},
+
+    {loai:"tuluan", bai:"Bài IV", cd:"Đường tròn và tam giác đồng dạng",
+     de:"Cho tam giác $ABC$ nhọn ($AB>AC$), các đường cao $AD$, $BE$, $CF$ cắt nhau tại $H$.<br>a) Chứng minh bốn điểm $A$, $E$, $H$, $F$ cùng thuộc một đường tròn.<br>b) Chứng minh $AF\\cdot AB=AE\\cdot AC$ và tia $EH$ là tia phân giác của $\\widehat{FED}$.<br>c) Kẻ đường thẳng qua điểm $B$ và song song với đường thẳng $EF$, cắt đường thẳng $AC$ tại điểm $M$. Chứng minh đường thẳng $ED$ đi qua trung điểm của đoạn thẳng $BM$.",
+     giai:"<strong>a)</strong> Gọi $O$ là trung điểm của $AH$.<br>Vì $BE\\perp AC$ nên tam giác $AEH$ vuông tại $E$; vì $CF\\perp AB$ nên tam giác $AFH$ vuông tại $F$.<br>Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền nên $OE=\\dfrac{AH}{2}$ và $OF=\\dfrac{AH}{2}$.<br>Do đó $OA=OH=OE=OF=\\dfrac{AH}{2}$, nên bốn điểm $A$, $E$, $H$, $F$ cùng thuộc đường tròn tâm $O$ bán kính $\\dfrac{AH}{2}$.<br><br><strong>b)</strong> Xét $\\triangle AFC$ và $\\triangle AEB$ có $\\widehat{AFC}=\\widehat{AEB}=90^\\circ$ và góc $\\widehat{BAC}$ chung, nên $\\triangle AFC\\backsim\\triangle AEB$ (góc – góc).<br>Suy ra $\\dfrac{AF}{AE}=\\dfrac{AC}{AB}$, do đó $AF\\cdot AB=AE\\cdot AC$.<br>Từ đó $\\dfrac{AE}{AB}=\\dfrac{AF}{AC}$. Xét $\\triangle AEF$ và $\\triangle ABC$ có tỉ lệ thức này và góc $\\widehat{BAC}$ chung, nên $\\triangle AEF\\backsim\\triangle ABC$ (cạnh – góc – cạnh), suy ra $\\widehat{AEF}=\\widehat{ABC}$&nbsp;(1).<br>Tương tự, $\\triangle CDA\\backsim\\triangle CEB$ (góc – góc) cho $\\dfrac{CE}{CB}=\\dfrac{CD}{CA}$, nên $\\triangle CED\\backsim\\triangle CBA$ (cạnh – góc – cạnh), suy ra $\\widehat{CED}=\\widehat{ABC}$&nbsp;(2).<br>Từ (1) và (2): $\\widehat{AEF}=\\widehat{CED}$. Mà $\\widehat{AEF}+\\widehat{FEH}=90^\\circ$ và $\\widehat{CED}+\\widehat{DEH}=90^\\circ$, nên $\\widehat{FEH}=\\widehat{DEH}$.<br>Vậy tia $EH$ là tia phân giác của $\\widehat{FED}$.<br><br><strong>c)</strong> Gọi $N$ là trung điểm của $BM$.<br>Tam giác $BEM$ vuông tại $E$ (vì $BE\\perp AC$) có $EN$ là trung tuyến ứng với cạnh huyền nên $NE=NM=\\dfrac{BM}{2}$, do đó tam giác $NEM$ cân tại $N$, suy ra $\\widehat{NEM}=\\widehat{NME}$.<br>Vì $BM\\parallel EF$ nên $\\widehat{NME}=\\widehat{AEF}$ (hai góc đồng vị).<br>Theo câu b), $\\widehat{AEF}=\\widehat{CED}$, nên $\\widehat{NEC}=\\widehat{DEC}$.<br>Hai tia $EN$ và $ED$ cùng nằm trên một nửa mặt phẳng bờ $AC$ và tạo với $EC$ hai góc bằng nhau nên trùng nhau, suy ra $E$, $N$, $D$ thẳng hàng.<br>Vậy đường thẳng $ED$ đi qua trung điểm $N$ của đoạn thẳng $BM$."},
+
+    {loai:"dien", bai:"Bài V", cd:"Bài toán tối ưu",
+     de:"Một công ty cần vận chuyển $3000$ thùng hàng từ kho về các cửa hàng. Công ty thuê một bãi tập kết xe với giá $4$ triệu đồng một ngày (thuê theo ngày, mỗi ngày tính trọn) và điều động một số xe tải, biết mỗi xe một ngày chở được $12$ thùng hàng. Chi phí điều động mỗi xe cho cả đợt vận chuyển là $3$ triệu đồng. Hỏi tổng chi phí thuê bãi và điều động xe nhỏ nhất là bao nhiêu triệu đồng?",
+     dap:["110"],
+     giai:"Gọi số xe điều động là $x$ (xe) và số ngày thuê bãi là $y$ (ngày), điều kiện $x,y\\in\\mathbb{N}^*$.<br>Trong $y$ ngày, $x$ xe chở được $12xy$ thùng nên cần $12xy\\ge3000$, tức $xy\\ge250$.<br>Tổng chi phí: $T=3x+4y$ (triệu đồng).<br>Theo bất đẳng thức Cô-si, $T=3x+4y\\ge2\\sqrt{12xy}\\ge2\\sqrt{12\\cdot250}=2\\sqrt{3000}\\approx109{,}5$.<br>Vì $T$ là số nguyên dương nên $T\\ge110$.<br>Với $x=18$, $y=14$: $xy=252\\ge250$ (thoả mãn) và $T=3\\cdot18+4\\cdot14=54+56=110$.<br>Vậy chi phí nhỏ nhất là $110$ triệu đồng, đạt được khi điều động $18$ xe và thuê bãi $14$ ngày."}
   ]
 },
 

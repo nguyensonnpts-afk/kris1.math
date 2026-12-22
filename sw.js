@@ -1,7 +1,7 @@
 ﻿/* Service worker: cho phép mở web khi mất mạng.
    QUAN TRỌNG: mỗi lần sửa data/de.js, data/baigiang.js hoặc index.html phải tăng
    số ở CACHE (v8 -> v9 ...), nếu không học sinh vẫn thấy bản cũ. */
-const CACHE = "lt-toan-v8";
+const CACHE = "lt-toan-v9";
 const COT_LOI = [
   "./",
   "./index.html",

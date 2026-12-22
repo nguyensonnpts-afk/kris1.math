@@ -472,6 +472,12 @@ function baiGiang(ten){
   const ds = Array.isArray(window.BAI_GIANG)? window.BAI_GIANG : [];
   return ds.find(b=>(b.ten||"").trim()===(ten||"").trim()) || null;
 }
+/* Liên kết tài liệu chuyên đề ngoài web của một chuyên đề. */
+function taiLieuCD(ten){
+  const m = window.TAI_LIEU_CD || {};
+  const ds = m[(ten||"").trim()];
+  return Array.isArray(ds)? ds : [];
+}
 function tenLoaiCau(l){
   return l==="tn"? "Trắc nghiệm" : l==="tuluan"? "Tự luận — tự chấm" : "Điền đáp án";
 }
@@ -610,6 +616,7 @@ function manDangNhap(){
 /* ---- Danh sách đề ---- */
 /* Tên hiển thị của từng loại đề, cũng là thứ tự các nhóm ở màn Luyện đề. */
 const NHOM_DE=[
+  ["khaosat","Đề khảo sát chất lượng"],
   ["giuaki2","Đề giữa học kì 2"],
   ["cuoiki2","Đề cuối học kì 2"],
   ["vao10","Đề thi vào 10"],
@@ -760,6 +767,13 @@ function manBaiGiang(){
       <h3>Luyện ngay chuyên đề này</h3>
       <p class="mo-chu so">${cd.cau.length} câu lấy từ các đề đã nạp.</p>
       <div class="hang"><button class="nut chinh" data-cd="${esc(bg.ten)}">Bắt đầu luyện</button></div>
+    </div>`:""}
+
+    ${taiLieuCD(bg.ten).length? `<div class="the cot hien cho" style="gap:10px">
+      <h3>Tài liệu chuyên đề đầy đủ</h3>
+      <p class="mo-chu">Mở ngoài web khi cần thêm bài tập. Trang nguồn: thcs.toanmath.com.</p>
+      <div class="bai-giang">${taiLieuCD(bg.ten).map(t=>
+        `<p>• <a href="${esc(t.u)}" target="_blank" rel="noopener noreferrer">${esc(t.t)}</a></p>`).join("")}</div>
     </div>`:""}
   </div></section>`;
 }

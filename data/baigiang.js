@@ -366,3 +366,54 @@ window.BAI_GIANG = [
   ]
 }
 ];
+
+/* Tài liệu chuyên đề đầy đủ trên thcs.toanmath.com, mở thêm khi cần nhiều bài tập
+   hơn phần đã nạp. Khoá là tên chuyên đề, trùng với trường cd trong data/de.js và
+   với ten của bài giảng ở trên. Một chuyên đề có thể dùng chung tài liệu với
+   chuyên đề khác. Web chỉ hiện liên kết, không chép nội dung các tài liệu này. */
+window.TAI_LIEU_CD = {
+  "Thống kê":
+    [{t:"Chuyên đề thống kê và xác suất ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-thong-ke-va-xac-suat-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"}],
+  "Xác suất":
+    [{t:"Chuyên đề thống kê và xác suất ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-thong-ke-va-xac-suat-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"},
+     {t:"Các bài toán xác suất lớp 9 và trong kì thi tuyển sinh lớp 10 — Nguyễn Hồng Điệp",
+      u:"https://thcs.toanmath.com/2026/04/cac-bai-toan-xac-suat-lop-9-va-trong-ki-thi-tuyen-sinh-lop-10-nguyen-hong-diep.html"}],
+  "Rút gọn biểu thức":
+    [{t:"Chuyên đề rút gọn và các bài toán liên quan ôn thi tuyển sinh vào lớp 10",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-rut-gon-va-cac-bai-toan-lien-quan-on-thi-tuyen-sinh-vao-lop-10.html"},
+     {t:"Chuyên đề căn thức ôn thi tuyển sinh vào lớp 10 THPT môn Toán",
+      u:"https://thcs.toanmath.com/2026/09/chuyen-de-can-thuc-on-thi-tuyen-sinh-vao-lop-10-thpt-mon-toan.html"}],
+  "Phương trình và hệ phương trình":
+    [{t:"Chuyên đề hệ phương trình ôn thi tuyển sinh vào lớp 10 THPT môn Toán",
+      u:"https://thcs.toanmath.com/2026/09/chuyen-de-he-phuong-trinh-on-thi-tuyen-sinh-vao-lop-10-thpt-mon-toan.html"},
+     {t:"Chuyên đề bất phương trình bậc nhất một ẩn ôn thi vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/09/chuyen-de-bat-phuong-trinh-bac-nhat-mot-an-on-thi-vao-lop-10-mon-toan.html"}],
+  "Giải bài toán bằng lập phương trình, hệ phương trình":
+    [{t:"Chuyên đề giải toán bằng cách lập phương trình, hệ phương trình ôn thi vào lớp 10",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-giai-toan-bang-cach-lap-phuong-trinh-he-phuong-trinh-on-thi-vao-lop-10-2.html"}],
+  "Phương trình bậc hai và parabol":
+    [{t:"Chuyên đề Viète và ứng dụng ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-viete-va-ung-dung-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"}],
+  "Hệ thức lượng và tỉ số lượng giác":
+    [{t:"Chuyên đề hình học ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-hinh-hoc-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"}],
+  "Đường tròn":
+    [{t:"Chuyên đề hình học ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-hinh-hoc-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"}],
+  "Đường tròn và tam giác đồng dạng":
+    [{t:"Chuyên đề hình học ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-hinh-hoc-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"}],
+  "Hình trụ, hình nón, hình cầu":
+    [{t:"Chuyên đề hình thực tế nón – trụ – cầu ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-hinh-thuc-te-non-tru-cau-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"}],
+  "Diện tích hình tròn, hình quạt":
+    [{t:"Chuyên đề hình học ôn thi tuyển sinh vào lớp 10 môn Toán",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-hinh-hoc-on-thi-tuyen-sinh-vao-lop-10-mon-toan.html"}],
+  "Bài toán tối ưu":
+    [{t:"Chuyên đề ứng dụng min – max giải bài toán thực tế ôn thi tuyển sinh vào lớp 10",
+      u:"https://thcs.toanmath.com/2026/06/chuyen-de-ung-dung-min-max-giai-bai-toan-thuc-te-on-thi-tuyen-sinh-vao-lop-10.html"},
+     {t:"Phương pháp giải bài toán thực tế bằng bất đẳng thức",
+      u:"https://thcs.toanmath.com/2026/08/phuong-phap-giai-bai-toan-thuc-te-bang-bat-dang-thuc.html"}]
+};

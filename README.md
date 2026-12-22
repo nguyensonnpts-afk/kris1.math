@@ -12,13 +12,24 @@ trường `nguon` và nguồn đó hiện ngay dưới tên đề trên web.
 
 | Đề | Nguồn |
 | --- | --- |
+| Khảo sát tháng 12 | THCS Trưng Vương, Hà Nội — năm học 2026 – 2027, thi 03/12/2026 |
+| Khảo sát tháng 11 | THCS Giảng Võ, Hà Nội — năm học 2026 – 2027, thi 28/11/2026 |
 | Thi thử vào 10 lần 1 | THCS Chương Mỹ 1, Hà Nội — năm học 2027 – 2028, thi 10/2026 |
 | Giữa kì 2 | THCS Nghĩa Tân, Hà Nội — năm học 2025 – 2026 |
 | Cuối kì 2 | THCS Ngô Gia Tự, Hà Nội — năm học 2025 – 2026, thi 07/04/2026 |
 | Cuối kì 2 | THCS Hát Môn, Hà Nội — năm học 2025 – 2026, đề chính thức |
 
-Cả bốn đề theo đúng form Hà Nội: 5 bài, từ thống kê — xác suất, rút gọn biểu thức,
+Cả sáu đề theo đúng form Hà Nội: 5 bài, từ thống kê — xác suất, rút gọn biểu thức,
 lập phương trình, hình tròn, hình trụ — nón — cầu, đến bài tối ưu cuối đề.
+Đây cũng là cấu trúc Sở GD&ĐT Hà Nội hướng dẫn cho năm học 2026 – 2027:
+Câu I rút gọn biểu thức chứa căn (2,0đ) · Câu II phương trình, bất phương trình và
+bài toán lập hệ (2,0đ) · Câu III hình học thực tiễn (2,0đ) · Câu IV hình học phẳng
+(3,5đ) · Câu V bất đẳng thức, giá trị lớn nhất — nhỏ nhất (0,5đ).
+
+Hai đề khảo sát là của **đúng năm học em đang học**. Đề Trưng Vương có kèm biểu điểm
+chính thức của trường. Đề Giảng Võ được thcs.toanmath.com gõ lại từ ảnh chụp và lời
+giải kèm theo do AI soạn, nên lời giải trong kho đã được kiểm tra lại và viết lại —
+điều này ghi rõ trong trường `nguon` của đề.
 
 Hai chỗ phải thay đổi so với đề gốc, đã ghi rõ trong file:
 
@@ -38,7 +49,8 @@ Hai chỗ phải thay đổi so với đề gốc, đã ghi rõ trong file:
 - Bài làm dở được giữ lại, mở ra là làm tiếp.
 - Nộp bài thì chấm ngay, cho điểm trên thang 10 và hiện lời giải từng câu.
 - Luyện riêng từng chuyên đề, không tính giờ, trả lời xong thấy ngay lời giải.
-- Mở bài giảng của chuyên đề để đọc lại lý thuyết và ví dụ mẫu.
+- Mở bài giảng của chuyên đề để đọc lại lý thuyết và ví dụ mẫu, kèm liên kết tới
+  tài liệu chuyên đề đầy đủ trên thcs.toanmath.com khi cần thêm bài tập.
 - Thống kê: tỉ lệ đúng từng chuyên đề, biểu đồ điểm các đề gần đây, gợi ý nên ôn thêm gì.
 
 **Gia sư** (vào bằng mã PIN, mặc định `1234`)
