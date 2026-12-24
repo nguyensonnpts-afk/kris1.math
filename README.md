@@ -78,6 +78,32 @@ Hai chỗ phải thay đổi so với đề gốc, đã ghi rõ trong file:
 Có cả chế độ nền sáng / tối, hiệu ứng hiện dần khi cuộn, chuyển trang bằng View Transitions,
 và tôn trọng `prefers-reduced-motion`. Cài được lên màn hình chính như một app (PWA).
 
+## Màu và chuyển động
+
+Cả web dùng một bộ quy ước, sửa ở khối `:root` trong `index.html` là đổi được hết.
+
+**Màu chuyên đề** — tám màu `--h1`…`--h8`, đã hạ độ rực cho hợp tông kem – xanh rêu
+của web, mọi màu cùng một độ đậm nhạt nên không màu nào nhảy lên trước màu nào.
+Hàm `mauCD()` xếp tên tất cả chuyên đề theo thứ tự chữ cái rồi chia đều tám màu, nên
+bảng màu trải rộng chứ không dồn vào vài màu; cùng một kho đề thì mọi máy cho ra
+cùng một màu. Màu này chỉ để **nhận biết** chuyên đề: ô chữ cái đầu trên thẻ, vạch
+mảnh mép trên, chip số câu.
+
+**Màu mức làm được** — `vungDiem()` chia bốn mức: giỏi từ 8, khá từ 6,5, đạt từ 5,
+còn lại là yếu. Dùng cho mọi chỗ nói "làm tốt hay kém": vòng điểm ở màn xem lại,
+huy hiệu điểm trong bảng kết quả, thanh tỉ lệ và số phần trăm ở Thống kê, cột biểu đồ
+điểm. Tách bạch như vậy để nhìn thanh là biết cần ôn thêm chỗ nào, không lẫn với
+màu nhận biết chuyên đề.
+
+**Nút bấm** giữ một màu chung cho cả web, không nhuộm theo chuyên đề, để học sinh
+nhìn là biết đâu là nút chính.
+
+**Chuyển động** — một đường cong `--ease` dùng cho gần hết mọi thứ, thêm `--ease-ra`
+cho cái gì xuất hiện và `--ease-vao` cho cái gì biến đi; ba mốc thời gian
+`--t-nhanh` 150ms (di chuột, bấm), `--t-vua` 280ms (thẻ, đổi trạng thái),
+`--t-cham` 460ms (chuyển màn, hiện nội dung). Không nảy quá đà. Máy nào bật
+"giảm chuyển động" thì tắt hết.
+
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |

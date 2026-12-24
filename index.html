@@ -30,11 +30,35 @@
   --c-hinh:#2c7a64;  --c-hinh-soft:#dcebe3;
   --c-so:#ad5a2e;    --c-so-soft:#f4e3d6;
   --c-khac:#76508f;  --c-khac-soft:#ebe2ee;
+  /* 8 màu chuyên đề. Hạ độ rực xuống cho hợp tông kem – xanh rêu của cả web:
+  cùng một độ đậm nhạt nên không màu nào nhảy lên trước màu nào, chỉ đủ khác
+  nhau để nhận ra chuyên đề. Màu chỉ để nhận biết, không dùng cho nút bấm. */
+  --h1:#3b6490; --h1-nen:#e3e9f0;
+  --h2:#2d7a6b; --h2-nen:#ddece7;
+  --h3:#b05f3c; --h3-nen:#f4e5dc;
+  --h4:#74548c; --h4-nen:#ebe4f0;
+  --h5:#a8505c; --h5-nen:#f3e2e4;
+  --h6:#5a7c42; --h6-nen:#e6ecdc;
+  --h7:#3c7489; --h7-nen:#e0ebef;
+  --h8:#9a7328; --h8-nen:#f1e8d6;
+  /* màu chữ đặt trên nền một màu đậm ở trên */
+  --chu-tren-mau:#fff;
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --serif:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --chu-long:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --r:16px; --r-sm:11px;
-  --ease:cubic-bezier(.2,.75,.25,1);
+  /* Nhịp chuyển động, theo lối "premium": một đường cong dùng cho gần hết mọi
+     thứ, ba mốc thời gian, và không nảy quá đà. Cái gì hiện ra thì chậm hơn cái
+     gì biến đi, vì học sinh để ý cái vừa hiện.
+       --ease     đổi trạng thái tại chỗ (di chuột, bấm, đổi màu)
+       --ease-ra  xuất hiện: vào nhanh rồi hãm lại nhẹ nhàng
+       --ease-vao biến mất: rời đi dứt khoát */
+  --ease:cubic-bezier(.4,0,.2,1);
+  --ease-ra:cubic-bezier(.05,.7,.1,1);
+  --ease-vao:cubic-bezier(.3,0,1,1);
+  --t-nhanh:150ms;   /* di chuột, bấm nút */
+  --t-vua:280ms;     /* thẻ, đổi trạng thái */
+  --t-cham:460ms;    /* chuyển màn, hiện nội dung */
   --shadow:0 1px 2px rgba(60,48,28,.05);
   --shadow-lg:0 2px 4px rgba(60,48,28,.05),0 16px 36px -12px rgba(60,48,28,.18);
   color-scheme:light;
@@ -54,6 +78,15 @@
     --c-hinh:#82d1b6; --c-hinh-soft:#1e3836;
     --c-so:#eea67a;   --c-so-soft:#3b2d24;
     --c-khac:#c9a8e3; --c-khac-soft:#30293f;
+    --h1:#9bbbdd; --h1-nen:#222d3c;
+    --h2:#86c7b4; --h2-nen:#1d332f;
+    --h3:#d9a183; --h3-nen:#392a22;
+    --h4:#b9a2cd; --h4-nen:#2e2838;
+    --h5:#d99aa3; --h5-nen:#39262a;
+    --h6:#a8c088; --h6-nen:#272f21;
+    --h7:#8fbbcb; --h7-nen:#1f2e35;
+    --h8:#d2b579; --h8-nen:#352e1e;
+    --chu-tren-mau:#10151e;
     --shadow:0 1px 1px rgba(0,0,0,.22);
     --shadow-lg:0 18px 40px -14px rgba(0,0,0,.55);
     color-scheme:dark;
@@ -73,6 +106,15 @@
   --c-hinh:#82d1b6; --c-hinh-soft:#1e3836;
   --c-so:#eea67a;   --c-so-soft:#3b2d24;
   --c-khac:#c9a8e3; --c-khac-soft:#30293f;
+  --h1:#9bbbdd; --h1-nen:#222d3c;
+  --h2:#86c7b4; --h2-nen:#1d332f;
+  --h3:#d9a183; --h3-nen:#392a22;
+  --h4:#b9a2cd; --h4-nen:#2e2838;
+  --h5:#d99aa3; --h5-nen:#39262a;
+  --h6:#a8c088; --h6-nen:#272f21;
+  --h7:#8fbbcb; --h7-nen:#1f2e35;
+  --h8:#d2b579; --h8-nen:#352e1e;
+  --chu-tren-mau:#10151e;
   --shadow:0 1px 1px rgba(0,0,0,.22);
   --shadow-lg:0 18px 40px -14px rgba(0,0,0,.55);
   color-scheme:dark;
@@ -105,7 +147,7 @@ header.top{
   view-transition-name:hdr;position:sticky;top:0;z-index:20;
   background:color-mix(in srgb,var(--bg) 82%,transparent);
   -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
-  border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s;
+  border-bottom:1px solid transparent;transition:border-color var(--t-vua) var(--ease),box-shadow var(--t-vua) var(--ease);
 }
 header.top.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -18px rgba(0,0,0,.25)}
 header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
@@ -115,7 +157,7 @@ header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-w
   display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;
   border:1px solid var(--ink);color:var(--ink);
   font-family:var(--chu-long);font-style:italic;font-weight:600;font-size:20px;
-  line-height:1;text-indent:.02em;transition:border-color .3s,color .3s;
+  line-height:1;text-indent:.02em;transition:border-color var(--t-vua) var(--ease),color var(--t-vua) var(--ease);
 }
 .hieu .dau > span{display:block;transform:translateY(-.06em)}
 
@@ -124,7 +166,7 @@ header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-w
   white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border:1px solid var(--line2);background:var(--card);padding:10px 16px;border-radius:999px;
   cursor:pointer;font:inherit;font-weight:400;font-size:14.5px;color:var(--ink);text-decoration:none;
-  transition:background .25s,border-color .25s,color .25s,transform .15s var(--ease),box-shadow .25s;
+  transition:background var(--t-vua) var(--ease),border-color var(--t-vua) var(--ease),color var(--t-vua) var(--ease),transform var(--t-nhanh) var(--ease),box-shadow var(--t-vua) var(--ease);
 }
 .nut:hover{border-color:var(--brand);color:var(--brand)}
 .nut:active{transform:scale(.97)}
@@ -143,7 +185,7 @@ header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-w
   display:inline-grid;place-items:center;width:40px;height:40px;flex:0 0 auto;
   border-radius:50%;border:1px solid var(--line2);background:transparent;
   color:var(--ink2);cursor:pointer;padding:0;
-  transition:border-color .25s,color .25s,background .25s,transform .15s var(--ease);
+  transition:border-color var(--t-vua) var(--ease),color var(--t-vua) var(--ease),background var(--t-vua) var(--ease),transform var(--t-nhanh) var(--ease);
 }
 .nut-tron:hover{border-color:var(--ink2);color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .nut-tron:active{transform:scale(.94)}
@@ -154,7 +196,7 @@ header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-w
 input[type=text],input[type=password],input[type=number],select,textarea{
   font:inherit;font-size:15px;color:var(--ink);background:var(--card);
   border:1px solid var(--line2);border-radius:var(--r-sm);padding:10px 13px;width:100%;
-  transition:border-color .2s,box-shadow .2s;
+  transition:border-color var(--t-nhanh) var(--ease),box-shadow var(--t-nhanh) var(--ease);
 }
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
 textarea{resize:vertical;min-height:84px;line-height:1.55}
@@ -163,10 +205,10 @@ label.nhan{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 /* ---- thẻ ---- */
 .the{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;
-  box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;
+  box-shadow:var(--shadow);transition:transform var(--t-vua) var(--ease),box-shadow var(--t-vua) var(--ease),border-color var(--t-vua) var(--ease);
 }
 .the.bam{cursor:pointer}
-.the.bam:hover{border-color:var(--ink2);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.the.bam:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .luoi{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 
 .chip{
@@ -220,16 +262,105 @@ label.nhan{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .nguon{font-size:12.5px;line-height:1.6;color:var(--muted)}
 .nguon summary{
   cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;
-  color:var(--muted);transition:color .2s;user-select:none;
+  color:var(--muted);transition:color var(--t-nhanh) var(--ease);user-select:none;
 }
 .nguon summary::-webkit-details-marker{display:none}
 .nguon summary::after{
   content:"›";display:inline-block;font-size:16px;line-height:1;
-  transition:transform .25s var(--ease);
+  transition:transform var(--t-vua) var(--ease);
 }
 .nguon[open] summary::after{transform:rotate(90deg)}
 .nguon summary:hover{color:var(--ink2)}
 .nguon p{margin-top:8px;padding-left:10px;border-left:2px solid var(--line2)}
+
+/* ================= MÀU CHO PHẦN HỌC SINH ================= */
+/* Mỗi chuyên đề một màu cố định, lấy theo tên nên không đổi giữa các máy. */
+.cd-1{--mau-cd:var(--h1);--mau-cd-nen:var(--h1-nen)}
+.cd-2{--mau-cd:var(--h2);--mau-cd-nen:var(--h2-nen)}
+.cd-3{--mau-cd:var(--h3);--mau-cd-nen:var(--h3-nen)}
+.cd-4{--mau-cd:var(--h4);--mau-cd-nen:var(--h4-nen)}
+.cd-5{--mau-cd:var(--h5);--mau-cd-nen:var(--h5-nen)}
+.cd-6{--mau-cd:var(--h6);--mau-cd-nen:var(--h6-nen)}
+.cd-7{--mau-cd:var(--h7);--mau-cd-nen:var(--h7-nen)}
+.cd-8{--mau-cd:var(--h8);--mau-cd-nen:var(--h8-nen)}
+
+.the-cd{
+  position:relative;height:100%;display:flex;flex-direction:column;gap:12px;
+  padding:20px;overflow:hidden;
+}
+/* một vạch màu rất mảnh ở mép trên, đủ để nhận ra chuyên đề mà không loè */
+.the-cd::before{
+  content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--mau-cd);opacity:.85;
+}
+.huy-cd{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:13px;
+  background:var(--mau-cd-nen);color:var(--mau-cd);font-size:17px;font-weight:700;
+  letter-spacing:.02em;
+}
+/* Nút bấm giữ một màu chung cho cả web, để học sinh nhìn là biết đâu là nút
+   chính. Màu chuyên đề chỉ dùng để nhận biết, không dùng cho nút. */
+.the-cd .nut.mo:hover{border-color:var(--mau-cd);color:var(--mau-cd)}
+.the-cd h3{font-size:18px;font-weight:600;line-height:1.32;letter-spacing:-.01em}
+.the-cd .tom-cd{font-size:13px;line-height:1.6;color:var(--muted)}
+.the-cd .day{margin-top:auto;padding-top:4px}
+.chip-cd{background:var(--mau-cd-nen);color:var(--mau-cd)}
+.pt-cd{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+
+/* --- ô số liệu ở Thống kê và Kết quả: nền giữ trung tính, chỉ con số mang màu --- */
+.tile .the.o-mau{position:relative;overflow:hidden}
+.tile .the.o-mau::before{
+  content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--mau-cd);opacity:.7;
+}
+.tile .the.o-mau .giatri{color:var(--mau-cd)}
+
+/* --- thẻ câu hỏi ở màn làm bài: vạch màu mảnh bên trái, số câu trong ô nhạt --- */
+.the-cau{position:relative;border-left:3px solid var(--mau-cd);padding-left:22px}
+.the-cau .so-cau{
+  display:grid;place-items:center;min-width:32px;height:32px;padding:0 9px;border-radius:10px;
+  background:var(--mau-cd-nen);color:var(--mau-cd);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;
+}
+.the-cau .de-cau{font-size:1.07rem;line-height:1.75}
+
+/* Ô chữ cái mang màu chuyên đề để nhận ra đang xem phần nào; còn thanh và số
+   phần trăm mang màu theo mức làm được, để nhìn là biết chỗ nào cần ôn thêm. */
+.pt-muc.gioi{color:var(--h6)} .pt-muc.kha{color:var(--h1)}
+.pt-muc.dat {color:var(--h8)} .pt-muc.yeu{color:var(--h5)}
+.thanh > i.gioi{background:var(--h6)} .thanh > i.kha{background:var(--h1)}
+.thanh > i.dat {background:var(--h8)} .thanh > i.yeu{background:var(--h5)}
+
+/* --- huy hiệu điểm trong bảng kết quả: nền nhạt, không viền --- */
+.vien-diem{
+  display:inline-grid;place-items:center;min-width:46px;padding:4px 11px;border-radius:99px;
+  font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;
+}
+.vien-diem.gioi{background:var(--h6-nen);color:var(--h6)}
+.vien-diem.kha {background:var(--h1-nen);color:var(--h1)}
+.vien-diem.dat {background:var(--h8-nen);color:var(--h8)}
+.vien-diem.yeu {background:var(--h5-nen);color:var(--h5)}
+
+/* đầu màn xem lại: tên đề bên trái, vòng điểm bên phải, xuống dòng khi hẹp */
+.dau-xemlai{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.dau-xemlai .noi{flex:1;min-width:min(100%,260px)}
+.dau-xemlai .vong-diem{margin-left:auto}
+.loi-khen{font-size:14px;font-weight:500}
+
+/* --- điểm lớn tròn ở màn xem lại --- */
+.vong-diem{
+  display:grid;place-items:center;width:108px;height:108px;border-radius:50%;flex:none;
+  border:2px solid var(--vd);background:var(--vd-nen);
+  animation:vongVao var(--t-cham) var(--ease-ra) both;
+}
+@keyframes vongVao{from{opacity:0;transform:scale(.94)}}
+.vong-diem.gioi{--vd:var(--h6);--vd-nen:var(--h6-nen)}
+.vong-diem.kha {--vd:var(--h1);--vd-nen:var(--h1-nen)}
+.vong-diem.dat {--vd:var(--h8);--vd-nen:var(--h8-nen)}
+.vong-diem.yeu {--vd:var(--h5);--vd-nen:var(--h5-nen)}
+.vong-diem b{font-size:34px;font-weight:600;color:var(--vd);line-height:1;font-variant-numeric:tabular-nums}
+.vong-diem.nho b{font-size:27px}
+.vong-diem i{font-style:normal;font-size:11.5px;color:var(--muted);margin-top:4px}
+.loi-khen.vd-gioi{color:var(--h6)} .loi-khen.vd-kha{color:var(--h1)}
+.loi-khen.vd-dat{color:var(--h8)}  .loi-khen.vd-yeu{color:var(--h5)}
+
 
 /* ================= GIÁO TRÌNH & TRÌNH CHIẾU ================= */
 /* Tông màu của từng chương, dùng cho cả thẻ bài lẫn slide. */
@@ -251,10 +382,10 @@ label.nhan{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .the-bai{
   display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);
-  transition:border-color .25s,transform .25s var(--ease),box-shadow .25s;
+  transition:border-color var(--t-vua) var(--ease),transform var(--t-vua) var(--ease),box-shadow var(--t-vua) var(--ease);
   text-align:left;width:100%;font:inherit;color:var(--ink);
 }
-.the-bai:hover{border-color:var(--mau-ch);transform:translateX(3px);box-shadow:var(--shadow-lg)}
+.the-bai:hover{border-color:var(--mau-ch);transform:translateX(2px);box-shadow:var(--shadow-lg)}
 .the-bai .so-bai{
   flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
   background:var(--mau-ch);color:var(--brand-ink);
@@ -289,8 +420,8 @@ label.nhan{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
   flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;
   align-items:center;justify-content:flex-start;padding:min(6vh,54px) 24px;
 }
-.slide{width:100%;max-width:62rem;animation:slideVao .34s var(--ease) both}
-@keyframes slideVao{from{opacity:0;transform:translateY(16px)}}
+.slide{width:100%;max-width:62rem;animation:slideVao var(--t-cham) var(--ease-ra) both}
+@keyframes slideVao{from{opacity:0;transform:translateY(14px)}}
 .slide .loai-slide{
   display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;
   padding:5px 14px;border-radius:99px;font-size:13px;font-weight:600;
@@ -336,7 +467,7 @@ label.nhan{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .chieu-chan .cham{display:flex;gap:7px;flex:1;flex-wrap:wrap;justify-content:center}
 .chieu-chan .cham i{
   width:9px;height:9px;border-radius:99px;background:var(--line2);cursor:pointer;
-  transition:background .25s,transform .25s var(--ease);
+  transition:background var(--t-vua) var(--ease),transform var(--t-vua) var(--ease);
 }
 .chieu-chan .cham i.dang{background:var(--mau-ch);transform:scale(1.35)}
 .chieu-chan .cham i:hover{background:var(--mau-ch)}
@@ -355,14 +486,15 @@ label.nhan{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 section.man{padding:28px 0 60px}
 
 /* ---- hiện dần khi cuộn ---- */
-.hien.cho{opacity:0;transform:translateY(14px)}
-.hien{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.hien.cho{opacity:0;transform:translateY(12px)}
+.hien{opacity:1;transform:none;
+  transition:opacity var(--t-cham) var(--ease-ra),transform var(--t-cham) var(--ease-ra)}
 
 /* ---- chuyển trang ---- */
 @keyframes vtOut{to{opacity:0;transform:translateY(-4px)}}
 @keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
-::view-transition-old(root){animation:vtOut .22s ease both}
-::view-transition-new(root){animation:vtIn .5s var(--ease) both}
+::view-transition-old(root){animation:vtOut 180ms var(--ease-vao) both}
+::view-transition-new(root){animation:vtIn var(--t-cham) var(--ease-ra) both}
 ::view-transition-old(hdr),::view-transition-new(hdr){animation:none}
 
 /* ---- nền trang đăng nhập ---- */
@@ -416,7 +548,7 @@ section.man{padding:28px 0 60px}
 .doi-vai button{
   font:inherit;font-size:14.5px;border:none;background:none;color:var(--muted);
   padding:8px 22px;border-radius:999px;cursor:pointer;
-  transition:background .25s,color .25s,box-shadow .25s;
+  transition:background var(--t-vua) var(--ease),color var(--t-vua) var(--ease),box-shadow var(--t-vua) var(--ease);
 }
 .doi-vai button:hover{color:var(--ink2)}
 .doi-vai button.dang{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
@@ -435,19 +567,21 @@ section.man{padding:28px 0 60px}
 /* ---- ô số câu ---- */
 .banso{display:flex;flex-wrap:wrap;gap:7px}
 .oso{
+  display:grid;place-items:center;line-height:1;   /* cần cho cả <span>, không chỉ <button> */
   width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);
-  color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer;
-  transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease);
+  color:var(--muted);font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;cursor:pointer;
+  transition:background var(--t-nhanh) var(--ease),color var(--t-nhanh) var(--ease),border-color var(--t-nhanh) var(--ease),transform var(--t-nhanh) var(--ease);
 }
 .oso:hover{border-color:var(--ink);color:var(--ink)}
 .oso:active{transform:scale(.94)}
-.oso.xong{background:var(--brand-soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 38%,var(--line2))}
-.oso.dangxem{outline:2px solid var(--brand);outline-offset:2px}
+span.oso{cursor:default}   /* ô số ở màn xem lại chỉ để nhìn, không bấm được */
+.oso.xong{background:var(--brand-soft);color:var(--brand);border-color:var(--brand);font-weight:600}
+.oso.dangxem{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .oso.dung{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
 .oso.sai{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
 
 .thanh{height:5px;border-radius:999px;background:var(--line);overflow:hidden}
-.thanh > i{display:block;height:100%;background:var(--brand);width:0;transition:width .45s var(--ease)}
+.thanh > i{display:block;height:100%;background:var(--brand);width:0;transition:width var(--t-cham) var(--ease)}
 /* Nguồn của đề, in nhỏ dưới tên đề — để luôn biết đề này của trường nào. */
 .nguon-de{
   font-size:12.5px;line-height:1.5;color:var(--muted);
@@ -466,25 +600,23 @@ section.man{padding:28px 0 60px}
   font-size:.92em;padding:1px 5px;border-radius:5px;
   background:color-mix(in srgb,var(--ink) 7%,transparent);
 }
-.thanh > i.tot{background:var(--ok)}
-.thanh > i.vua{background:var(--accent)}
-.thanh > i.kem{background:var(--bad)}
 
 /* biểu đồ cột điểm các đề gần nhất */
-.cot-diem{display:flex;align-items:flex-end;gap:10px;height:150px}
-.cot-mot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.cot-diem{display:flex;align-items:flex-end;gap:14px;height:150px}
+/* Cột rộng vừa phải và dồn về trái, để lúc mới có vài đề biểu đồ không bị
+   kéo giãn ra thành mấy cột lẻ loi giữa khoảng trống. */
+.cot-mot{flex:0 1 58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
 .cot-so{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .cot-than{
   display:block;width:100%;max-width:38px;border-radius:6px 6px 2px 2px;
-  background:var(--brand);transition:height .5s var(--ease);
+  background:var(--brand);transition:height var(--t-cham) var(--ease);
 }
-.cot-than.tot{background:var(--ok)}
-.cot-than.vua{background:var(--accent)}
-.cot-than.kem{background:var(--bad)}
+.cot-than.gioi{background:var(--h6)} .cot-than.kha{background:var(--h1)}
+.cot-than.dat {background:var(--h8)} .cot-than.yeu{background:var(--h5)}
 
 .dongho{
   font-variant-numeric:tabular-nums;font-size:15px;padding:8px 15px;border-radius:999px;
-  background:var(--card);border:1px solid var(--line2);transition:color .3s,border-color .3s;
+  background:var(--card);border:1px solid var(--line2);transition:color var(--t-vua) var(--ease),border-color var(--t-vua) var(--ease);
 }
 .dongho.gap{color:var(--bad);border-color:var(--bad);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.03)}}
@@ -494,7 +626,7 @@ section.man{padding:28px 0 60px}
 .pa{
   display:flex;gap:12px;align-items:flex-start;padding:12px 15px;border:1px solid var(--line2);
   border-radius:var(--r-sm);background:var(--card);cursor:pointer;
-  transition:border-color .2s,background .2s,transform .15s var(--ease);
+  transition:border-color var(--t-nhanh) var(--ease),background var(--t-nhanh) var(--ease),transform var(--t-nhanh) var(--ease);
 }
 .pa:hover{border-color:var(--brand)}
 .pa:active{transform:scale(.995)}
@@ -514,7 +646,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 td.so,th.so{text-align:right;font-variant-numeric:tabular-nums}
-tbody tr{transition:background .2s}
+tbody tr{transition:background var(--t-nhanh) var(--ease)}
 tbody tr:hover{background:var(--bg2)}
 .cuonngang{overflow-x:auto}
 
@@ -522,20 +654,20 @@ tbody tr:hover{background:var(--bg2)}
 .tile{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .tile .the{padding:16px 18px}
 .tile .nhan2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.tile .giatri{font-family:var(--serif);font-weight:400;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.02em}
+.tile .giatri{font-family:var(--sans);font-weight:700;font-size:32px;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.03em}
 
 .tab{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .tab button{
   font:inherit;font-size:14.5px;background:none;border:none;border-bottom:2px solid transparent;
   padding:10px 14px;cursor:pointer;color:var(--muted);margin-bottom:-1px;
-  transition:color .25s,border-color .25s;
+  transition:color var(--t-vua) var(--ease),border-color var(--t-vua) var(--ease);
 }
 .tab button:hover{color:var(--ink)}
 .tab button.dang{color:var(--brand);border-bottom-color:var(--brand)}
 
 /* trạng thái đồng bộ trên thanh trên */
 .dongbo{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
-.dongbo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);transition:background .3s}
+.dongbo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);transition:background var(--t-vua) var(--ease)}
 .dongbo.ok::before{background:var(--ok)}
 .dongbo.cho::before{background:var(--accent);animation:nhap 1.2s ease-in-out infinite}
 .dongbo.loi::before{background:var(--bad)}
@@ -686,7 +818,56 @@ function hienDan(){
   ds.forEach(e=>ob.observe(e));
 }
 function diem10(dung,tong){ return tong? Math.round(dung/tong*100)/10 : 0; }
+/* Mức điểm, dùng để tô màu con số: giỏi từ 8, khá từ 6,5, đạt từ 5, còn lại là yếu. */
+function vungDiem(d){
+  return d>=8 ? "gioi" : d>=6.5 ? "kha" : d>=5 ? "dat" : "yeu";
+}
+/* Đáp án để hiện cho người đọc. Trường dap của câu điền giữ mọi cách viết mà
+   máy chấp nhận khi chấm ("1;5", "x=1;x=5", "{1;5}"…), in hết ra thì rối mắt,
+   nên chỉ lấy cách viết đầu tiên — cách viết chuẩn. */
+function dapChinh(c){
+  const ds=c.dap||[];
+  return ds.length? String(ds[0]) : "";
+}
+/* Một câu ngắn cho học sinh đọc ngay khi nộp bài xong. */
+function loiKhen(d){
+  return d>=9   ? "Xuất sắc!"
+       : d>=8   ? "Giỏi lắm!"
+       : d>=6.5 ? "Khá rồi, cố thêm chút nữa."
+       : d>=5   ? "Đạt rồi, ôn lại mấy câu sai nhé."
+       :          "Chưa ổn, xem lời giải rồi làm lại nhé.";
+}
 function lopChuDe(cd){ return /hình/i.test(cd||"") ? "hinh" : "dai"; }
+/* Màu của một chuyên đề, số 1..8. Xếp tên tất cả chuyên đề theo thứ tự chữ cái
+   rồi chia đều 8 màu, nên bảng màu trải rộng chứ không dồn vào vài màu như khi
+   băm thẳng tên. Cùng một kho đề thì mọi máy cho ra cùng một màu. Dựng lại một
+   lần mỗi lần vẽ màn hình (xem ve()), nên gia sư thêm hay xoá đề là màu cập nhật
+   theo ngay. Tên lạ, không có trong kho, thì băm ra màu để vẫn có màu mà dùng. */
+let bangMau=null;
+function dungBangMau(){
+  const ten=new Set();
+  deTatCa().forEach(d=>(d.cau||[]).forEach(c=>
+    ten.add(((c.cd||d.chuDe||"Chưa phân loại")+"").trim())));
+  bangMau={};
+  [...ten].sort((a,b)=>a.localeCompare(b,"vi")).forEach((t,i)=>{ bangMau[t]=i%8+1; });
+  return bangMau;
+}
+function mauCD(ten){
+  const t=String(ten||"").trim();
+  const m=bangMau||dungBangMau();
+  if(m[t]) return m[t];
+  let h=2166136261>>>0;
+  for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  h^=h>>>15; h=Math.imul(h,2246822507)>>>0; h^=h>>>13;
+  return (h>>>0)%8+1;
+}
+/* Chữ cái đầu của chuyên đề, in trong ô màu vuông trên thẻ. */
+function huyCD(ten){
+  const t=String(ten||"").trim();
+  if(!t) return "?";
+  const tu=t.split(/\s+/);
+  return (tu.length>1 ? tu[0][0]+tu[1][0] : t.slice(0,2)).toUpperCase();
+}
 
 /* Nền trang đăng nhập nghiêng nhẹ theo con trỏ. Chỉ bật trên máy có chuột. */
 let nenDaGan=false;
@@ -705,6 +886,7 @@ function nenLogin(){
 
 /* ============ Vẽ màn hình ============ */
 function ve(){
+  bangMau=null;   /* kho đề có thể vừa đổi, dựng lại bảng màu chuyên đề */
   const chay=()=>{ el("noidung").innerHTML=noiDungMan(); sauKhiVe(); };
   if(document.startViewTransition && document.visibilityState==="visible"
      && !matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -916,20 +1098,21 @@ function manChuyenDe(){
       const t=tk[cd.ten];
       const pt=t&&t.tong? Math.round(t.dung/t.tong*100) : null;
       const bg=baiGiang(cd.ten);
-      return `<div class="the bam cot hien cho" style="gap:11px">
-        <div class="hang" style="gap:7px">
-          ${cd.lop?`<span class="chip">${esc(cd.lop)}</span>`:""}
-          <span class="chip ${lopChuDe(cd.mon)}">${esc(cd.mon||"Toán")}</span>
-          ${bg?`<span class="chip xanh">Có bài giảng</span>`:""}
+      return `<div class="the the-cd cd-${mauCD(cd.ten)} bam hien cho">
+        <div class="hang" style="gap:12px;align-items:center;flex-wrap:nowrap">
+          <span class="huy-cd">${esc(huyCD(cd.ten))}</span>
+          <span style="flex:1;min-width:0"><h3>${esc(cd.ten)}</h3></span>
+          ${pt!==null?`<span class="pt-cd pt-muc ${vungDiem(pt/10)}">${pt}%</span>`:""}
         </div>
-        <h3>${esc(cd.ten)}</h3>
-        ${bg&&bg.tom?`<p class="nguon-de">${esc(bg.tom)}</p>`:""}
-        <p class="mo-chu so">${cd.cau.length} câu${t&&t.tong?` · đã làm ${t.tong} lượt`:""}</p>
-        ${pt!==null? `<div>
-          <div class="thanh"><i class="${pt>=80?"tot":pt>=50?"vua":"kem"}" style="width:${pt}%"></i></div>
-          <p class="mo-chu so" style="margin-top:6px">đúng ${pt}%</p>
-        </div>` : `<p class="mo-chu">Chưa luyện lần nào.</p>`}
-        <div class="hang" style="margin-top:auto">
+        ${bg&&bg.tom?`<p class="tom-cd">${esc(bg.tom)}</p>`:""}
+        <div class="hang" style="gap:7px">
+          <span class="chip chip-cd">${cd.cau.length} câu</span>
+          ${t&&t.tong?`<span class="chip chip-cd">đã làm ${t.tong} lượt</span>`:""}
+          ${bg?`<span class="chip">Có bài giảng</span>`:""}
+        </div>
+        ${pt!==null? `<div class="thanh"><i class="${vungDiem(pt/10)}" style="width:${pt}%"></i></div>`
+                   : `<p class="mo-chu">Chưa luyện lần nào — bắt đầu thôi.</p>`}
+        <div class="hang day">
           <button class="nut chinh" data-cd="${esc(cd.ten)}">Luyện</button>
           ${bg?`<button class="nut mo" data-bg="${esc(cd.ten)}">Bài giảng</button>`:""}
         </div>
@@ -1008,9 +1191,10 @@ function manLuyenCD(){
   if(ph.idx>=tong){
     const pt=Math.round(dung/tong*100);
     return `<section class="man"><div class="wrap cot" style="gap:20px">
-      <div class="the cot hien cho" style="gap:14px;text-align:center;align-items:center">
-        <span class="chip ${pt>=80?"xanh":pt>=50?"vang":"do"}">${esc(ph.ten)}</span>
-        <div class="diemto" style="color:${pt>=80?"var(--ok)":pt>=50?"var(--accent)":"var(--bad)"}">${dung}/${tong}</div>
+      <div class="the the-cd cd-${mauCD(ph.ten)} hien cho" style="gap:14px;text-align:center;align-items:center">
+        <span class="chip chip-cd">${esc(ph.ten)}</span>
+        <div class="vong-diem nho ${vungDiem(dung/tong*10)}"><b>${dung}/${tong}</b><i>câu đúng</i></div>
+        <p class="loi-khen vd-${vungDiem(dung/tong*10)}">${esc(loiKhen(dung/tong*10))}</p>
         <p class="mo-chu">đúng ${pt}% · làm trong ${phutGiay(Math.round((Date.now()-ph.batDau)/1000))}</p>
         <div class="banso" style="justify-content:center">${ph.kq.map((ok,i)=>`<span class="oso ${ok?"dung":"sai"}">${i+1}</span>`).join("")}</div>
         <div class="hang" style="justify-content:center">
@@ -1032,9 +1216,9 @@ function manLuyenCD(){
     </div>
     <div class="thanh"><i style="width:${Math.round(ph.idx/tong*100)}%"></i></div>
 
-    <div class="the cot" style="gap:14px">
-      <div class="hang" style="gap:8px">
-        <span class="chip">Câu ${ph.idx+1}</span>
+    <div class="the the-cau cd-${mauCD(ph.ten)} cot" style="gap:14px">
+      <div class="hang" style="gap:8px;align-items:center">
+        <span class="so-cau">${ph.idx+1}</span>
         ${c.bai?`<span class="chip">${esc(c.bai)}</span>`:""}
         <span class="chip vang">${tenLoaiCau(c.loai)}</span>
         ${ph.daKiem && !(c.loai==="tuluan" && (ph.tl===""||ph.tl===undefined))
@@ -1057,7 +1241,7 @@ function manLuyenCD(){
         : ph.daKiem
           ? `<div class="hang" style="gap:18px">
               <div><div class="nhan2 mo-chu">Em trả lời</div><strong style="color:${ok?"var(--ok)":"var(--bad)"}">${ph.tl?esc(ph.tl):"(bỏ trống)"}</strong></div>
-              <div><div class="nhan2 mo-chu">Đáp án</div><strong>${esc((c.dap||[]).join(" hoặc "))}</strong></div>
+              <div><div class="nhan2 mo-chu">Đáp án</div><strong>${esc(dapChinh(c))}</strong></div>
             </div>`
           : `<div><label class="nhan" for="oDienCD">Đáp án</label>
               <input type="text" id="oDienCD" value="${esc(ph.tl||"")}" placeholder="Nhập kết quả, ví dụ 12 hoặc 2,5" autocomplete="off">
@@ -1113,10 +1297,10 @@ function manThongKe(){
     </div>
 
     <div class="tile hien cho">
-      <div class="the"><div class="nhan2">Tổng số câu đã làm</div><div class="giatri">${soCau}</div></div>
-      <div class="the"><div class="nhan2">Tỉ lệ đúng chung</div><div class="giatri">${tyle}%</div></div>
-      <div class="the"><div class="nhan2">Điểm trung bình đề</div><div class="giatri">${tbc?tbc.toFixed(1):"–"}</div></div>
-      <div class="the"><div class="nhan2">Số buổi có học</div><div class="giatri">${ngay}</div></div>
+      <div class="the o-mau cd-1"><div class="nhan2">Tổng số câu đã làm</div><div class="giatri">${soCau}</div></div>
+      <div class="the o-mau cd-6"><div class="nhan2">Tỉ lệ đúng chung</div><div class="giatri">${tyle}%</div></div>
+      <div class="the o-mau cd-8"><div class="nhan2">Điểm trung bình đề</div><div class="giatri">${tbc?tbc.toFixed(1):"–"}</div></div>
+      <div class="the o-mau cd-4"><div class="nhan2">Số buổi có học</div><div class="giatri">${ngay}</div></div>
     </div>
 
     ${gan.length>=2? `<div class="the cot hien cho" style="gap:14px">
@@ -1125,26 +1309,26 @@ function manThongKe(){
         const d=diem10(l.dung,l.tong), de2=timDe(l.deId);
         return `<div class="cot-mot" title="${esc(de2?de2.ten:"đề đã xoá")} — ${ngayVN(l.at)}">
           <span class="cot-so">${d.toFixed(1)}</span>
-          <span class="cot-than ${d>=8?"tot":d>=5?"vua":"kem"}" style="height:${Math.max(6,Math.round(d*10))}%"></span>
+          <span class="cot-than ${vungDiem(d)}" style="height:${Math.max(6,Math.round(d*10))}%"></span>
         </div>`;}).join("")}</div>
       <p class="mo-chu">Cột càng cao điểm càng tốt. Đưa chuột vào cột để xem tên đề.</p>
     </div>`:""}
 
     <div class="the cot hien cho" style="gap:14px">
       <h3>Tỉ lệ đúng theo chuyên đề</h3>
-      ${hang.map(x=>`<div>
+      ${hang.map(x=>`<div class="cd-${mauCD(x.ten)}">
         <div class="hang giua" style="gap:10px;margin-bottom:5px">
-          <span>${esc(x.ten)}</span>
-          <span class="mo-chu so">${x.dung}/${x.tong} · ${x.pt}%</span>
+          <span class="hang" style="gap:8px"><span class="huy-cd" style="width:26px;height:26px;border-radius:8px;font-size:11.5px;box-shadow:none">${esc(huyCD(x.ten))}</span>${esc(x.ten)}</span>
+          <span class="mo-chu so">${x.dung}/${x.tong} · <b class="pt-muc ${vungDiem(x.pt/10)}">${x.pt}%</b></span>
         </div>
-        <div class="thanh"><i class="${x.pt>=80?"tot":x.pt>=50?"vua":"kem"}" style="width:${x.pt}%"></i></div>
+        <div class="thanh"><i class="${vungDiem(x.pt/10)}" style="width:${x.pt}%"></i></div>
       </div>`).join("")}
     </div>
 
     ${yeu.length? `<div class="the cot hien cho" style="gap:12px">
       <h3>Nên ôn thêm</h3>
       <p class="mo-chu">Mấy chuyên đề này đang dưới 70%. Bấm để luyện riêng.</p>
-      <div class="hang">${yeu.slice(0,6).map(x=>`<button class="nut" data-cd="${esc(x.ten)}">${esc(x.ten)} · ${x.pt}%</button>`).join("")}</div>
+      <div class="hang">${yeu.slice(0,6).map(x=>`<button class="nut cd-${mauCD(x.ten)}" data-cd="${esc(x.ten)}" style="border-color:var(--mau-cd);color:var(--mau-cd)">${esc(x.ten)} · ${x.pt}%</button>`).join("")}</div>
     </div>` : `<div class="the hien cho"><p class="mo-chu">Chưa chuyên đề nào dưới 70%. Giữ nhịp này nhé.</p></div>`}
   </div></section>`;
 }
@@ -1158,10 +1342,10 @@ function manKetQua(){
     ${thanhTab("ketqua")}
     <div class="hien cho"><h1>Kết quả của tôi</h1></div>
     <div class="tile hien cho">
-      <div class="the"><div class="nhan2">Số bài đã làm</div><div class="giatri">${lan.length}</div></div>
-      <div class="the"><div class="nhan2">Điểm trung bình</div><div class="giatri">${tbc?tbc.toFixed(1):"–"}</div></div>
-      <div class="the"><div class="nhan2">Số buổi có làm bài</div><div class="giatri">${ngay}</div></div>
-      <div class="the"><div class="nhan2">Điểm cao nhất</div><div class="giatri">${lan.length?Math.max(...lan.map(l=>diem10(l.dung,l.tong))).toFixed(1):"–"}</div></div>
+      <div class="the o-mau cd-1"><div class="nhan2">Số bài đã làm</div><div class="giatri">${lan.length}</div></div>
+      <div class="the o-mau cd-4"><div class="nhan2">Điểm trung bình</div><div class="giatri">${tbc?tbc.toFixed(1):"–"}</div></div>
+      <div class="the o-mau cd-7"><div class="nhan2">Số buổi có làm bài</div><div class="giatri">${ngay}</div></div>
+      <div class="the o-mau cd-6"><div class="nhan2">Điểm cao nhất</div><div class="giatri">${lan.length?Math.max(...lan.map(l=>diem10(l.dung,l.tong))).toFixed(1):"–"}</div></div>
     </div>
     ${lan.length? `<div class="the hien cho"><div class="cuonngang"><table id="bangKQ">
       <thead><tr><th>Đề</th><th>Lúc</th><th class="so">Đúng</th><th class="so">Điểm</th><th>Thời gian làm</th><th></th></tr></thead>
@@ -1171,7 +1355,7 @@ function manKetQua(){
             : esc(d?d.ten:"(đề đã xoá)")}</td>
         <td class="mo-chu">${ngayVN(l.at)}</td>
         <td class="so">${l.dung}/${l.tong}</td>
-        <td class="so"><strong>${diem10(l.dung,l.tong).toFixed(1)}</strong></td>
+        <td class="so"><span class="vien-diem ${vungDiem(diem10(l.dung,l.tong))}">${diem10(l.dung,l.tong).toFixed(1)}</span></td>
         <td class="so mo-chu">${phutGiay(l.giay||0)}</td>
         <td>${l.cd
             ? `<button class="nut nho mo" data-cd="${esc(l.cd)}">Luyện lại</button>`
@@ -1199,13 +1383,14 @@ function manLamBai(){
     </div>
     <div class="thanh"><i style="width:${Math.round(xong/d.cau.length*100)}%"></i></div>
     <div class="banso">${d.cau.map((_,i)=>`<button class="oso ${P.traloi[i]!==undefined&&P.traloi[i]!==""?"xong":""} ${i===P.idx?"dangxem":""}" data-toi="${i}">${i+1}</button>`).join("")}</div>
-    <div class="the cot" style="gap:14px">
-      <div class="hang" style="gap:8px">
-        <span class="chip">Câu ${P.idx+1}</span>
+    <div class="the the-cau cd-${mauCD(c.cd||d.chuDe)} cot" style="gap:14px">
+      <div class="hang" style="gap:8px;align-items:center">
+        <span class="so-cau">${P.idx+1}</span>
+        <span class="chip chip-cd">${esc(c.cd||d.chuDe||"Toán")}</span>
         ${c.bai?`<span class="chip">${esc(c.bai)}</span>`:""}
         <span class="chip vang">${tenLoaiCau(c.loai)}</span>
       </div>
-      <div style="font-size:1.05rem">${c.de}</div>
+      <div class="de-cau">${c.de}</div>
       ${c.loai==="tuluan"
         ? `<div>
              <p class="mo-chu" style="margin-bottom:10px">Câu chứng minh — em làm ra giấy. Nộp bài xong sẽ có lời giải để đối chiếu, rồi em tự chấm câu này.</p>
@@ -1237,25 +1422,25 @@ function manXemLai(){
   const diem=diem10(lan.dung,lan.tong);
   const hs=timHS(lan.hsId);
   return `<section class="man"><div class="wrap cot" style="gap:20px">
-    <div class="the hien cho">
-      <div class="hang giua">
-        <div>
+    <div class="the cot hien cho" style="gap:18px">
+      <div class="dau-xemlai">
+        <div class="noi">
           <h1>${esc(d.ten)}</h1>
           <p class="mo-chu">${esc(hs?hs.ten:"")} · nộp lúc ${ngayVN(lan.at)} · làm trong ${phutGiay(lan.giay||0)}</p>
         </div>
-        <div style="text-align:right">
-          <div class="diemto" style="color:${diem>=8?"var(--ok)":diem>=5?"var(--accent)":"var(--bad)"}">${diem.toFixed(1)}</div>
-          <div class="mo-chu so">đúng ${lan.dung}/${lan.tong} câu</div>
-        </div>
+        <div class="vong-diem ${vungDiem(diem)}"><b>${diem.toFixed(1)}</b><i>điểm</i></div>
       </div>
-      <div class="banso" style="margin-top:14px">${d.cau.map((c,i)=>`<span class="oso ${dungKhong(c,lan.traloi[i])?"dung":"sai"}">${i+1}</span>`).join("")}</div>
+      <p class="mo-chu">Đúng <b>${lan.dung}/${lan.tong}</b> câu.
+        <span class="loi-khen vd-${vungDiem(diem)}">${esc(loiKhen(diem))}</span></p>
+      <div class="banso">${d.cau.map((c,i)=>`<span class="oso ${dungKhong(c,lan.traloi[i])?"dung":"sai"}">${i+1}</span>`).join("")}</div>
     </div>
     ${d.cau.map((c,i)=>{
       const tl=lan.traloi[i]; const ok=dungKhong(c,tl);
       const chuaCham = c.loai==="tuluan" && tl!=="1" && tl!=="0";
-      return `<div class="the cot hien cho" style="gap:12px">
-        <div class="hang" style="gap:8px">
-          <span class="chip">Câu ${i+1}</span>
+      return `<div class="the the-cau cd-${mauCD(c.cd||d.chuDe)} cot hien cho" style="gap:12px">
+        <div class="hang" style="gap:8px;align-items:center">
+          <span class="so-cau">${i+1}</span>
+          ${c.cd?`<span class="chip chip-cd">${esc(c.cd)}</span>`:""}
           ${c.bai?`<span class="chip">${esc(c.bai)}</span>`:""}
           ${chuaCham
             ? `<span class="chip vang">Chưa chấm</span>`
@@ -1275,7 +1460,7 @@ function manXemLai(){
               </div>`;}).join("")}</div>`
           : `<div class="hang" style="gap:18px">
               <div><div class="nhan2 mo-chu">Em trả lời</div><strong style="color:${ok?"var(--ok)":"var(--bad)"}">${tl?esc(tl):"(bỏ trống)"}</strong></div>
-              <div><div class="nhan2 mo-chu">Đáp án</div><strong>${esc((c.dap||[]).join(" hoặc "))}</strong></div>
+              <div><div class="nhan2 mo-chu">Đáp án</div><strong>${esc(dapChinh(c))}</strong></div>
             </div>`}
         <div class="giai"><div class="nhanlabel">Lời giải</div><div>${c.giai||"(chưa có lời giải)"}</div></div>
         ${c.loai==="tuluan"? `<div class="hang" style="gap:8px;align-items:center">
@@ -1461,7 +1646,7 @@ function gvYeu(){
             <td>${esc(x.ten)}</td>
             <td class="so">${x.dung}/${x.tong}</td>
             <td class="so"><strong style="color:${x.pt>=80?"var(--ok)":x.pt>=50?"var(--accent)":"var(--bad)"}">${x.pt}%</strong></td>
-            <td><div class="thanh"><i class="${x.pt>=80?"tot":x.pt>=50?"vua":"kem"}" style="width:${x.pt}%"></i></div></td>
+            <td><div class="thanh"><i class="${vungDiem(x.pt/10)}" style="width:${x.pt}%"></i></div></td>
             <td>${baiGiang(x.ten)?`<button class="nut nho mo" data-bg="${esc(x.ten)}">Bài giảng</button>`:""}</td>
           </tr>`).join("")}</tbody>
         </table></div>
@@ -1593,10 +1778,10 @@ function gvLop(){
   return `<div class="cot" style="gap:20px">
     <div class="hien cho"><h1>Lớp của tôi</h1></div>
     <div class="tile hien cho">
-      <div class="the"><div class="nhan2">Học sinh</div><div class="giatri">${hs.length}</div></div>
-      <div class="the"><div class="nhan2">Lượt làm đề</div><div class="giatri">${lan.length}</div></div>
-      <div class="the"><div class="nhan2">Điểm trung bình</div><div class="giatri">${tbcChung?tbcChung.toFixed(1):"–"}</div></div>
-      <div class="the"><div class="nhan2">Số đề</div><div class="giatri">${deTatCa().length}</div></div>
+      <div class="the o-mau cd-1"><div class="nhan2">Học sinh</div><div class="giatri">${hs.length}</div></div>
+      <div class="the o-mau cd-8"><div class="nhan2">Lượt làm đề</div><div class="giatri">${lan.length}</div></div>
+      <div class="the o-mau cd-4"><div class="nhan2">Điểm trung bình</div><div class="giatri">${tbcChung?tbcChung.toFixed(1):"–"}</div></div>
+      <div class="the o-mau cd-2"><div class="nhan2">Số đề</div><div class="giatri">${deTatCa().length}</div></div>
     </div>
     ${hs.length?`<div class="the hien cho"><h3 style="margin-bottom:10px">Theo học sinh</h3><div class="cuonngang"><table>
       <thead><tr><th>Học sinh</th><th class="so">Số bài</th><th class="so">Điểm TB</th><th class="so">Cao nhất</th><th>Gần nhất</th><th></th></tr></thead>
@@ -1614,7 +1799,7 @@ function gvLop(){
       <tbody>${lan.map(l=>{const d=timDe(l.deId),h=timHS(l.hsId);return `<tr>
         <td>${esc(h?h.ten:"(đã xoá)")}</td><td>${esc(d?d.ten:"(đề đã xoá)")}</td>
         <td class="mo-chu">${ngayVN(l.at)}</td><td class="so">${l.dung}/${l.tong}</td>
-        <td class="so"><strong>${diem10(l.dung,l.tong).toFixed(1)}</strong></td>
+        <td class="so"><span class="vien-diem ${vungDiem(diem10(l.dung,l.tong))}">${diem10(l.dung,l.tong).toFixed(1)}</span></td>
         <td><button class="nut nho mo" data-xem="${l.id}">Xem bài</button></td></tr>`;}).join("")}</tbody>
     </table></div></div>`:""}
   </div>`;
@@ -1707,7 +1892,7 @@ function xemDeHTML(d){
       <div>${c.de}</div>
       ${c.loai==="tn"
         ? `<div class="phuongan" style="margin-top:9px">${c.opts.map((o,j)=>`<div class="pa ${j===c.dap?"pa-dung":""}"><span class="ma">${chuCai(j)}.</span><span>${o}</span>${j===c.dap?`<span class="chip xanh" style="margin-left:auto">Đáp án</span>`:""}</div>`).join("")}</div>`
-        : `<p style="margin-top:9px"><span class="mo-chu">Đáp án: </span><strong>${esc((c.dap||[]).join(" hoặc "))}</strong></p>`}
+        : `<p style="margin-top:9px"><span class="mo-chu">Đáp án: </span><strong>${esc(dapChinh(c))}</strong></p>`}
       <div class="giai"><div class="nhanlabel">Lời giải</div><div>${c.giai||"(chưa có)"}</div></div>
     </div>`).join("")}
   </div>`;
